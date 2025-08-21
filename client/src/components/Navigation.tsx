@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, Heart } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 const Navigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [location] = useLocation();
+  const location = useLocation();
   const isMobile = useIsMobile();
 
   const navItems = [
@@ -18,8 +18,8 @@ const Navigation = () => {
   ];
 
   const isActive = (path: string) => {
-    if (path === "/" && location === "/") return true;
-    if (path !== "/" && location.startsWith(path)) return true;
+    if (path === "/" && location.pathname === "/") return true;
+    if (path !== "/" && location.pathname.startsWith(path)) return true;
     return false;
   };
 
@@ -29,7 +29,7 @@ const Navigation = () => {
         <div className="flex justify-between items-center h-16">
           {/* Logo and Title */}
           <div className="flex items-center">
-            <Link href="/" className="flex items-center">
+            <Link to="/" className="flex items-center">
               <div className="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center mr-3">
                 <Heart className="w-5 h-5 text-white" />
               </div>
@@ -44,7 +44,7 @@ const Navigation = () => {
                 {navItems.map((item) => (
                   <Link
                     key={item.path}
-                    href={item.path}
+                    to={item.path}
                     className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
                       isActive(item.path)
                         ? "bg-primary-500 text-white"
@@ -77,7 +77,7 @@ const Navigation = () => {
             {navItems.map((item) => (
               <Link
                 key={item.path}
-                href={item.path}
+                to={item.path}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`block px-3 py-2 rounded-lg text-base font-medium w-full text-left transition-colors duration-200 ${
                   isActive(item.path)

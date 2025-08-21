@@ -1,4 +1,4 @@
-import { Switch, Route } from "wouter";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -15,20 +15,6 @@ import About from "@/pages/About";
 import NotFound from "@/pages/not-found";
 
 import { signInUserAnonymously, onAuthStateChange } from "@/lib/firebase";
-
-function Router() {
-  return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/information" component={Information} />
-      <Route path="/forums" component={Forums} />
-      <Route path="/ai-assistant" component={AIAssistant} />
-      <Route path="/profile" component={Profile} />
-      <Route path="/about" component={About} />
-      <Route component={NotFound} />
-    </Switch>
-  );
-}
 
 function App() {
   useEffect(() => {
@@ -58,9 +44,19 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Layout>
-          <Router />
-        </Layout>
+        <BrowserRouter>
+          <Layout>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/information" element={<Information />} />
+              <Route path="/forums" element={<Forums />} />
+              <Route path="/ai-assistant" element={<AIAssistant />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/about" element={<About />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Layout>
+        </BrowserRouter>
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>

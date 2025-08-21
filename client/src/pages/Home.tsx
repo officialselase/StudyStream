@@ -1,5 +1,6 @@
 import { Users, BookOpen, Bot, ArrowRight, AlertTriangle } from "lucide-react";
-import { Link } from "wouter";
+import { Link } from "react-router-dom";
+import AIChat from "@/components/AIChat";
 
 const Home = () => {
   return (
@@ -17,14 +18,14 @@ const Home = () => {
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
-                  href="/forums"
+                  to="/forums"
                   className="px-8 py-4 bg-primary-500 text-white rounded-xl font-semibold hover:bg-primary-600 transition-colors duration-200 flex items-center justify-center"
                 >
                   <Users className="w-5 h-5 mr-2" />
                   Join Community
                 </Link>
                 <Link
-                  href="/information"
+                  to="/information"
                   className="px-8 py-4 bg-white text-primary-600 border-2 border-primary-500 rounded-xl font-semibold hover:bg-primary-50 transition-colors duration-200 flex items-center justify-center"
                 >
                   <BookOpen className="w-5 h-5 mr-2" />
@@ -64,7 +65,7 @@ const Home = () => {
                 Connect with fellow patients, survivors, and caregivers in specialized forums. Share experiences, ask questions, and find emotional support from those who understand your journey.
               </p>
               <Link
-                href="/forums"
+                to="/forums"
                 className="text-primary-600 font-semibold hover:text-primary-700 transition-colors duration-200 flex items-center"
               >
                 Explore Forums <ArrowRight className="w-4 h-4 ml-2" />
@@ -81,7 +82,7 @@ const Home = () => {
                 Access comprehensive, medically-reviewed information about cancer types, treatments, and coping strategies. Find local Ghanaian healthcare resources and support services.
               </p>
               <Link
-                href="/information"
+                to="/information"
                 className="text-secondary-600 font-semibold hover:text-secondary-700 transition-colors duration-200 flex items-center"
               >
                 Browse Resources <ArrowRight className="w-4 h-4 ml-2" />
@@ -98,12 +99,37 @@ const Home = () => {
                 Get instant answers to your cancer-related questions from our AI assistant. Receive personalized information and guidance available 24/7 to support your journey.
               </p>
               <Link
-                href="/ai-assistant"
+                to="/ai-assistant"
                 className="text-accent-600 font-semibold hover:text-accent-700 transition-colors duration-200 flex items-center"
               >
                 Try AI Assistant <ArrowRight className="w-4 h-4 ml-2" />
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* AI Assistant Section */}
+      <section className="py-16 lg:py-24 bg-gradient-to-br from-accent-50 to-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <div className="w-16 h-16 bg-gradient-to-br from-accent-500 to-accent-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+              <Bot className="w-8 h-8 text-white" />
+            </div>
+            <h2 className="text-3xl lg:text-4xl font-bold text-slate-800 mb-4">Ask Our AI Assistant</h2>
+            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+              Get instant, reliable answers about cancer care, treatments, and support resources. Available 24/7 to help guide your journey.
+            </p>
+          </div>
+
+          <div className="max-w-4xl mx-auto">
+            <AIChat className="shadow-2xl" />
+          </div>
+          
+          <div className="text-center mt-8">
+            <p className="text-sm text-slate-500">
+              ✨ Powered by advanced AI • Always available • Medically informed
+            </p>
           </div>
         </div>
       </section>
