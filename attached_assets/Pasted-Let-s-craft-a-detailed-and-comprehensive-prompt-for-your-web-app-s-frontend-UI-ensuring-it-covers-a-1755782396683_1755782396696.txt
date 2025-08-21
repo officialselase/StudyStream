@@ -1,0 +1,110 @@
+Let's craft a detailed and comprehensive prompt for your web app's frontend UI, ensuring it covers all the pages, AI capabilities, and device compatibility you envision.
+
+---
+
+## Prompt for Ghana Cancer Lifeline Web App Frontend UI
+
+I need a complete frontend UI for the "Ghana Cancer Lifeline" web app, designed to be a supportive online community and resource hub for cancer patients, survivors, and caregivers in Ghana, akin to MyLifeLine.org. The design should be modern, compassionate, intuitive, and world-class, ensuring a seamless user experience across all devices.
+
+---
+
+### 1. Core Principles & Branding
+
+* **Overall Tone:** Compassionate, empowering, hopeful, and trustworthy.
+* **Visual Aesthetics:** Clean, modern, minimalist design with a soft color palette (e.g., shades of green, teal, and calming blues with subtle accents) to evoke comfort and healing. Use rounded corners for all elements.
+* **Typography:** Utilize the "Inter" font for all text to ensure readability and a contemporary feel.
+* **User Experience (UX):** Prioritize ease of navigation, clarity of information, and a sense of belonging.
+* **Accessibility:** Ensure high contrast for text, clear focus states for interactive elements, and logical tab order for keyboard navigation.
+
+---
+
+### 2. Page Structure & Features
+
+The app will feature multiple distinct pages to cater to various user needs. Implement navigation using `switch/case` in React for different views.
+
+#### a. Home Page (`/`)
+
+* **Hero Section:** A welcoming banner with the app's name, a brief mission statement ("Your Lifeline in the Journey Against Cancer"), and a compelling image or illustration.
+* **Key Value Propositions:** Clearly highlight the main sections (Community Support, Reliable Information, AI Assistant) with enticing descriptions and clear call-to-action buttons that navigate to the respective pages.
+* **Prominent Disclaimer:** A highly visible and easily understandable disclaimer stating that the app is for support and information, and does not replace professional medical advice, diagnosis, treatment, or actual human interaction. This should be distinct visually (e.g., a contrasting background color, bold text).
+
+#### b. Information Hub Page (`/information`)
+
+* **Organized Categories:** A clear layout for different information categories (e.g., "Understanding Cancer," "Common Cancer Types," "Treatment Options," "Coping & Wellness," "Local Ghanaian Resources").
+* **Search Functionality:** A prominent search bar to allow users to quickly find specific information.
+* **Content Display:** Each category should lead to sub-sections or articles. For this UI, use mock content for articles but include placeholders for real-world data integration.
+* **Resource Directory:** A dedicated section listing relevant cancer support organizations and healthcare facilities in Ghana, with links and brief descriptions.
+* **Disclaimer:** A specific disclaimer reiterating that information is for general knowledge and not a substitute for medical advice.
+
+#### c. Forums & Community Hub Page (`/forums`)
+
+This will be a central hub leading to many specialized forums.
+
+* **Main Forum Categories:**
+    * **General Cancer Support:** For broad discussions.
+    * **Specific Cancer Groups:** Dedicated forums for different cancer types (e.g., "Breast Cancer Forum," "Prostate Cancer Forum," "Cervical Cancer Forum," "Childhood Cancer Forum," "Blood Cancer Forum," etc.). Provide a clear way to add more as needed.
+    * **Caregivers' Corner:** A dedicated space for caregivers to share experiences and advice.
+    * **Survivor Stories:** A forum for testimonials and inspiring narratives.
+    * **Emotional & Mental Health Support:** Discussions on coping mechanisms, anxiety, depression, etc.
+    * **Practical Advice:** Forums for topics like managing finances, diet, exercise, side effects.
+    * **Ghana-Specific Support:** Discussions on local challenges, resources, and experiences.
+* **Forum List Layout:** Display forum categories clearly, perhaps with a brief description and the number of active topics/posts.
+* **User Post Creation:** A clear interface for users to create new posts/topics within each forum, including a text editor area.
+* **Post Display:**
+    * List of recent posts within each forum.
+    * Each post should show the author (e.g., a truncated user ID for now, with plans for display names), timestamp, and content.
+    * Placeholder for 'reply' functionality (even if not fully implemented in this UI).
+* **Search and Filter:** Options to search within forums and filter by recent activity, popular topics, etc.
+* **Prominent User ID Display:** Clearly display the authenticated user's `userId` on the forum page to facilitate multi-user interaction and identification (as required for Firestore).
+* **Disclaimer:** A forum-specific disclaimer warning that shared advice is peer-generated and not professional medical advice.
+
+#### d. AI Assistant Page (`/ai-assistant`)
+
+* **Chat Interface:** A clear, modern chat interface where users can type questions or prompts.
+* **AI Response Display:** Visually distinct display for AI-generated responses.
+* **Loading Indicator:** A clear loading state while the AI generates a response.
+* **Disclaimer:** A prominent disclaimer stating that AI responses are for informational purposes only and do not constitute medical advice or a substitute for professional consultation.
+* **Example Prompts:** Offer a few clickable example prompts to guide users (e.g., "What are common side effects of chemotherapy?", "Where can I find cancer screening centers in Accra?", "How can I manage stress during treatment?").
+* **(Future) AI Capabilities:** The UI should be ready to display responses generated by an LLM (e.g., `gemini-2.5-flash-preview-05-20` for text generation or `gemini-2.5-flash-preview-image-generation` for image-to-image/image editing) for tasks like answering general cancer-related questions, suggesting coping strategies, or providing information about local resources based on user queries.
+
+#### e. User Profile/Dashboard Page (`/profile`)
+
+* **User Information:** Display a basic profile for the current user (e.g., their `userId`).
+* **My Posts/Activity:** A section showing the user's recent forum posts or interactions.
+* **Settings (Placeholder):** A placeholder for future settings like notifications or privacy preferences.
+
+#### f. Login/Registration (Basic Placeholder)
+
+* For now, a very simple placeholder indicating where login/registration would occur. The current Firebase setup with anonymous sign-in handles initial user identification.
+
+#### g. About Us & Contact Page (`/about`)
+
+* **Mission & Vision:** Briefly explain the app's purpose and goals.
+* **Contact Information:** Ways to contact support or administrators.
+
+---
+
+### 3. Device Compatibility & Responsiveness
+
+* **Mobile-First Approach:** Design and build the UI with mobile devices as the primary target, ensuring a flawless experience on small screens.
+* **Fluid Layouts:** Utilize relative units (`%`, `vw`) and Tailwind's responsive grid/flexbox utilities (`w-full`, `max-w-full`, `flex`, `grid`, `sm:`, `md:`, `lg:`) to ensure elements scale gracefully.
+* **Adaptive Content:** Content should reflow and adjust based on screen size, avoiding horizontal scrolling. Images should be fluid (`h-auto`, `max-w-full`).
+* **Touch-Friendly Interactions:** Ensure all interactive elements (buttons, links, form fields) have adequate touch target sizes and respond reliably to taps.
+* **Optimized for All Viewports:** The UI must be fully responsive, providing an optimal viewing and interaction experience on mobile phones, tablets, and desktop computers in both portrait and landscape orientations.
+
+---
+
+### 4. Technical Stack & Implementation Details
+
+* **Framework:** React (Functional Components with Hooks).
+* **Styling:** Tailwind CSS (loaded via CDN, no explicit imports needed in component code). Use Tailwind classes exclusively for styling.
+* **Icons:** Use `lucide-react` for all icons.
+* **Firebase Integration:** Continue to use the existing Firebase setup (`__app_id`, `__firebase_config`, `__initial_auth_token`) for authentication and Firestore for data persistence (especially for forum posts). Ensure all Firestore operations occur only after authentication is ready.
+* **State Management:** Use `useState` and `useEffect` for component-level state. For more complex global state, consider simple React Context if needed, but avoid external state management libraries for this UI unless explicitly necessary.
+* **No `ReactDOM.render()`:** Adhere to modern React practices.
+* **Extensive Comments:** Provide thorough comments within the code explaining logic, component structure, and any Firebase interactions.
+* **Error Handling:** Implement basic `try/catch` for API calls and data operations.
+
+---
+
+This detailed prompt should provide a solid foundation for generating the complete frontend UI for your Ghana Cancer Lifeline web app. We can discuss specific UI elements, color schemes, or interactions in more detail as we go!
