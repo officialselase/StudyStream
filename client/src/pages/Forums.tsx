@@ -1,12 +1,14 @@
 import { useState, useEffect } from "react";
-import { Search, Users, Heart, HandHeart, Star, Brain, MapPin, MessageCircle, Plus, AlertTriangle } from "lucide-react";
+import { Search, Users, Heart, HandHeart, Star, Brain, MapPin, MessageCircle, Plus, AlertTriangle, UserPlus, UserMinus } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { getCurrentUser } from "@/lib/firebase";
+import { apiRequest } from "@/lib/queryClient";
 import type { ForumCategory, ForumPost, User } from "@shared/schema";
 
 const Forums = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [currentUser, setCurrentUser] = useState<any>(null);
+  const [filter, setFilter] = useState<string>("all");
   const queryClient = useQueryClient();
 
   useEffect(() => {
@@ -25,6 +27,57 @@ const Forums = () => {
     queryKey: ["/api/forum-posts/recent"],
     enabled: !!currentUser,
   });
+
+  // Query for user's followed forums
+  const { data: followedForums, isLoading: followedLoading } = useQuery<ForumCategory[]>({
+    queryKey: ["/api/forum-follows", currentUser?.uid],
+    enabled: !!currentUser,
+  });
+
+  // Query for posts from followed forums
+  const { data: followedPosts, isLoading: followedPostsLoading } = useQuery<(ForumPost & { author: User; categoryName: string })[]>({
+    queryKey: ["/api/forum-follows", currentUser?.uid, "posts"],
+    enabled: !!currentUser && filter === "following",
+  });
+
+  // Follow forum mutation
+  const followForumMutation = useMutation({
+    mutationFn: async ({ categoryId }: { categoryId: string }) => {
+      return apiRequest("/api/forum-follows", "POST", {
+        userId: currentUser?.uid,
+        categoryId
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/forum-follows", currentUser?.uid] });
+    }
+  });
+
+  // Unfollow forum mutation
+  const unfollowForumMutation = useMutation({
+    mutationFn: async ({ categoryId }: { categoryId: string }) => {
+      return apiRequest(`/api/forum-follows/${currentUser?.uid}/${categoryId}`, "DELETE");
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/forum-follows", currentUser?.uid] });
+    }
+  });
+
+  // Check if user follows a specific forum
+  const isFollowingForum = (categoryId: string) => {
+    return followedForums?.some(forum => forum.id === categoryId) || false;
+  };
+
+  // Handle follow/unfollow
+  const handleFollowToggle = (categoryId: string) => {
+    if (!currentUser) return;
+    
+    if (isFollowingForum(categoryId)) {
+      unfollowForumMutation.mutate({ categoryId });
+    } else {
+      followForumMutation.mutate({ categoryId });
+    }
+  };
 
   const forumCategories = [
     {
@@ -167,11 +220,15 @@ const Forums = () => {
               />
             </div>
           </div>
-          <select className="px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
-            <option>All Categories</option>
-            <option>Most Active</option>
-            <option>Recent Posts</option>
-            <option>Popular Topics</option>
+          <select 
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+            className="px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+          >
+            <option value="all">All Categories</option>
+            <option value="following">My Followed Forums</option>
+            <option value="active">Most Active</option>
+            <option value="recent">Recent Posts</option>
           </select>
         </div>
       </div>
@@ -180,16 +237,32 @@ const Forums = () => {
       <div className="grid lg:grid-cols-2 gap-8 mb-12">
         {forumCategories.map((category) => {
           const IconComponent = category.icon;
+          const isFollowing = isFollowingForum(category.id);
+          
           return (
             <div key={category.id} className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-200">
               <div className="flex items-center mb-6">
                 <div className={`w-12 h-12 rounded-xl flex items-center justify-center mr-4 ${getColorClasses(category.color)}`}>
                   <IconComponent className="w-6 h-6" />
                 </div>
-                <div>
+                <div className="flex-1">
                   <h3 className="text-xl font-bold text-slate-800">{category.name}</h3>
                   <p className="text-sm text-slate-500">{category.posts} posts • {category.members} members</p>
                 </div>
+                {currentUser && (
+                  <button
+                    onClick={() => handleFollowToggle(category.id)}
+                    disabled={followForumMutation.isPending || unfollowForumMutation.isPending}
+                    className={`p-2 rounded-xl transition-colors duration-200 ${
+                      isFollowing
+                        ? 'bg-green-100 text-green-600 hover:bg-green-200'
+                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    }`}
+                    title={isFollowing ? 'Unfollow forum' : 'Follow forum'}
+                  >
+                    {isFollowing ? <UserMinus className="w-5 h-5" /> : <UserPlus className="w-5 h-5" />}
+                  </button>
+                )}
               </div>
               <p className="text-slate-600 mb-4">{category.description}</p>
               <div className="flex items-center justify-between">
@@ -203,7 +276,14 @@ const Forums = () => {
                 }`}>
                   View Forum
                 </button>
-                <span className="text-xs text-slate-400">Last post: {category.lastPost}</span>
+                <div className="flex items-center gap-3">
+                  {isFollowing && (
+                    <span className="text-xs text-green-600 font-semibold bg-green-100 px-2 py-1 rounded-lg">
+                      Following
+                    </span>
+                  )}
+                  <span className="text-xs text-slate-400">Last post: {category.lastPost}</span>
+                </div>
               </div>
             </div>
           );
@@ -212,32 +292,77 @@ const Forums = () => {
 
       {/* Recent Posts */}
       <div className="bg-white rounded-2xl p-8 shadow-lg">
-        <h2 className="text-2xl font-bold text-slate-800 mb-6">Recent Forum Posts</h2>
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-2xl font-bold text-slate-800">
+            {filter === "following" ? "Posts from Your Followed Forums" : "Recent Forum Posts"}
+          </h2>
+          {filter === "following" && followedForums && followedForums.length === 0 && currentUser && (
+            <span className="text-sm text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+              Follow forums to see updates here
+            </span>
+          )}
+        </div>
+        
         <div className="space-y-6">
-          {mockRecentPosts.map((post) => (
-            <div key={post.id} className="border-b border-slate-200 pb-6 last:border-b-0 last:pb-0">
-              <div className="flex justify-between items-start mb-3">
-                <h3 className="text-lg font-semibold text-slate-800 hover:text-primary-600 cursor-pointer">
-                  {post.title}
-                </h3>
-                <span className="text-sm text-slate-500 whitespace-nowrap ml-4">{post.createdAt}</span>
-              </div>
-              <p className="text-slate-600 mb-3">{post.content}</p>
-              <div className="flex items-center justify-between text-sm text-slate-500">
-                <span>Posted by: <strong>{post.authorName}</strong> in <strong>{post.categoryName}</strong></span>
-                <div className="flex items-center space-x-4">
-                  <span className="flex items-center">
-                    <MessageCircle className="w-4 h-4 mr-1" />
-                    {post.repliesCount} replies
-                  </span>
-                  <span className="flex items-center">
-                    <Heart className="w-4 h-4 mr-1" />
-                    {post.likesCount} likes
-                  </span>
+          {/* Show loading states */}
+          {((filter === "following" && followedPostsLoading) || postsLoading) && (
+            <div className="text-center py-12">
+              <div className="text-slate-500">Loading posts...</div>
+            </div>
+          )}
+          
+          {/* Show appropriate posts based on filter */}
+          {(() => {
+            let postsToShow: (ForumPost & { author: User; categoryName: string })[] | any[] = [];
+            
+            if (filter === "following") {
+              if (followedPosts && followedPosts.length > 0) {
+                postsToShow = followedPosts;
+              } else if (!followedPostsLoading && followedForums && followedForums.length === 0) {
+                return (
+                  <div className="text-center py-12">
+                    <Users className="w-12 h-12 text-slate-300 mx-auto mb-4" />
+                    <p className="text-slate-500 mb-2">You're not following any forums yet.</p>
+                    <p className="text-sm text-slate-400">Follow some forums above to see their latest posts here!</p>
+                  </div>
+                );
+              } else if (!followedPostsLoading) {
+                return (
+                  <div className="text-center py-12">
+                    <MessageCircle className="w-12 h-12 text-slate-300 mx-auto mb-4" />
+                    <p className="text-slate-500">No posts yet from your followed forums.</p>
+                  </div>
+                );
+              }
+            } else {
+              postsToShow = mockRecentPosts; // Use real posts when available: recentPosts || []
+            }
+            
+            return postsToShow.map((post: any) => (
+              <div key={post.id} className="border-b border-slate-200 pb-6 last:border-b-0 last:pb-0">
+                <div className="flex justify-between items-start mb-3">
+                  <h3 className="text-lg font-semibold text-slate-800 hover:text-primary-600 cursor-pointer">
+                    {post.title}
+                  </h3>
+                  <span className="text-sm text-slate-500 whitespace-nowrap ml-4">{post.createdAt}</span>
+                </div>
+                <p className="text-slate-600 mb-3">{post.content}</p>
+                <div className="flex items-center justify-between text-sm text-slate-500">
+                  <span>Posted by: <strong>{post.authorName || post.author?.displayName}</strong> in <strong>{post.categoryName}</strong></span>
+                  <div className="flex items-center space-x-4">
+                    <span className="flex items-center">
+                      <MessageCircle className="w-4 h-4 mr-1" />
+                      {post.repliesCount} replies
+                    </span>
+                    <span className="flex items-center">
+                      <Heart className="w-4 h-4 mr-1" />
+                      {post.likesCount} likes
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ));
+          })()}
         </div>
 
         <div className="mt-8 text-center">

@@ -6,7 +6,9 @@ import {
   type ForumPost,
   type InsertForumPost,
   type ForumReply,
-  type InsertForumReply 
+  type InsertForumReply,
+  type ForumFollow,
+  type InsertForumFollow 
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -26,17 +28,26 @@ export interface IStorage {
   createForumPost(post: InsertForumPost): Promise<ForumPost>;
   getRecentForumPosts(): Promise<(ForumPost & { author: User; categoryName: string })[]>;
   getForumPostsByCategory(categoryId: string): Promise<ForumPost[]>;
+  
+  // Forum follow methods
+  followForum(userId: string, categoryId: string): Promise<ForumFollow>;
+  unfollowForum(userId: string, categoryId: string): Promise<void>;
+  isFollowingForum(userId: string, categoryId: string): Promise<boolean>;
+  getUserFollowedForums(userId: string): Promise<ForumCategory[]>;
+  getFollowedForumPosts(userId: string): Promise<(ForumPost & { author: User; categoryName: string })[]>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
   private forumCategories: Map<string, ForumCategory>;
   private forumPosts: Map<string, ForumPost>;
+  private forumFollows: Map<string, ForumFollow>;
 
   constructor() {
     this.users = new Map();
     this.forumCategories = new Map();
     this.forumPosts = new Map();
+    this.forumFollows = new Map();
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -120,6 +131,66 @@ export class MemStorage implements IStorage {
 
   async getForumPostsByCategory(categoryId: string): Promise<ForumPost[]> {
     return Array.from(this.forumPosts.values()).filter(post => post.categoryId === categoryId);
+  }
+
+  // Forum follow methods
+  async followForum(userId: string, categoryId: string): Promise<ForumFollow> {
+    const id = randomUUID();
+    const follow: ForumFollow = {
+      id,
+      userId,
+      categoryId,
+      createdAt: new Date()
+    };
+    const followKey = `${userId}-${categoryId}`;
+    this.forumFollows.set(followKey, follow);
+    return follow;
+  }
+
+  async unfollowForum(userId: string, categoryId: string): Promise<void> {
+    const followKey = `${userId}-${categoryId}`;
+    this.forumFollows.delete(followKey);
+  }
+
+  async isFollowingForum(userId: string, categoryId: string): Promise<boolean> {
+    const followKey = `${userId}-${categoryId}`;
+    return this.forumFollows.has(followKey);
+  }
+
+  async getUserFollowedForums(userId: string): Promise<ForumCategory[]> {
+    const userFollows = Array.from(this.forumFollows.values()).filter(follow => follow.userId === userId);
+    const followedCategories = userFollows
+      .map(follow => this.forumCategories.get(follow.categoryId))
+      .filter(Boolean) as ForumCategory[];
+    return followedCategories;
+  }
+
+  async getFollowedForumPosts(userId: string): Promise<(ForumPost & { author: User; categoryName: string })[]> {
+    const followedForums = await this.getUserFollowedForums(userId);
+    const followedCategoryIds = followedForums.map(forum => forum.id);
+    
+    const followedPosts = Array.from(this.forumPosts.values()).filter(post => 
+      followedCategoryIds.includes(post.categoryId)
+    );
+    
+    const postsWithDetails = await Promise.all(
+      followedPosts.map(async (post) => {
+        const author = await this.getUser(post.authorId);
+        const category = this.forumCategories.get(post.categoryId);
+        return {
+          ...post,
+          author: author || { id: post.authorId, username: 'unknown', displayName: 'Unknown User', isAnonymous: 1, createdAt: new Date() },
+          categoryName: category?.name || 'Unknown Category'
+        };
+      })
+    );
+    
+    // Sort by creation date, most recent first
+    return postsWithDetails.sort((a, b) => {
+      const aTime = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+      const bTime = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+      return bTime - aTime;
+    });
   }
 }
 

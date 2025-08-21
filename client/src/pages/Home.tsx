@@ -1,8 +1,31 @@
-import { Users, BookOpen, Bot, ArrowRight, AlertTriangle } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Users, BookOpen, Bot, ArrowRight, AlertTriangle, MessageCircle, Heart, Eye } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { getCurrentUser } from "@/lib/firebase";
 import AIChat from "@/components/AIChat";
+import type { ForumCategory, ForumPost, User } from "@shared/schema";
 
 const Home = () => {
+  const [currentUser, setCurrentUser] = useState<any>(null);
+
+  useEffect(() => {
+    const user = getCurrentUser();
+    setCurrentUser(user);
+  }, []);
+
+  // Query for user's followed forum posts
+  const { data: followedPosts, isLoading: followedPostsLoading } = useQuery<(ForumPost & { author: User; categoryName: string })[]>({
+    queryKey: ["/api/forum-follows", currentUser?.uid, "posts"],
+    enabled: !!currentUser,
+  });
+
+  // Query for user's followed forums
+  const { data: followedForums, isLoading: followedForumsLoading } = useQuery<ForumCategory[]>({
+    queryKey: ["/api/forum-follows", currentUser?.uid],
+    enabled: !!currentUser,
+  });
+
   return (
     <div>
       {/* Hero Section */}
@@ -108,6 +131,92 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* Personalized Forum Updates */}
+      {currentUser && followedForums && followedForums.length > 0 && (
+        <section className="py-16 lg:py-24 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between mb-12">
+              <div>
+                <h2 className="text-3xl lg:text-4xl font-bold text-slate-800 mb-4">Your Forum Updates</h2>
+                <p className="text-xl text-slate-600">
+                  Latest posts from the forums you're following
+                </p>
+              </div>
+              <Link
+                to="/forums"
+                className="text-primary-600 font-semibold hover:text-primary-700 transition-colors duration-200 flex items-center"
+              >
+                View All <ArrowRight className="w-4 h-4 ml-2" />
+              </Link>
+            </div>
+
+            {followedPostsLoading ? (
+              <div className="text-center py-12">
+                <div className="text-slate-500">Loading your updates...</div>
+              </div>
+            ) : followedPosts && followedPosts.length > 0 ? (
+              <div className="grid lg:grid-cols-2 gap-8">
+                {followedPosts.slice(0, 4).map((post) => (
+                  <div key={post.id} className="bg-slate-50 rounded-2xl p-6 hover:bg-slate-100 transition-colors duration-200">
+                    <div className="flex items-start justify-between mb-3">
+                      <h3 className="text-lg font-semibold text-slate-800 hover:text-primary-600 cursor-pointer line-clamp-2">
+                        {post.title}
+                      </h3>
+                      <span className="text-xs text-slate-500 whitespace-nowrap ml-4 bg-white px-2 py-1 rounded-full">
+                        {post.categoryName}
+                      </span>
+                    </div>
+                    <p className="text-slate-600 mb-4 line-clamp-2">{post.content}</p>
+                    <div className="flex items-center justify-between text-sm text-slate-500">
+                      <span>by {post.author?.displayName || 'Anonymous'}</span>
+                      <div className="flex items-center space-x-3">
+                        <span className="flex items-center">
+                          <MessageCircle className="w-4 h-4 mr-1" />
+                          {post.repliesCount}
+                        </span>
+                        <span className="flex items-center">
+                          <Heart className="w-4 h-4 mr-1" />
+                          {post.likesCount}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-12">
+                <MessageCircle className="w-12 h-12 text-slate-300 mx-auto mb-4" />
+                <p className="text-slate-500 mb-2">No posts yet from your followed forums.</p>
+                <p className="text-sm text-slate-400">Check back later for updates!</p>
+              </div>
+            )}
+
+            {followedForums && followedForums.length > 0 && (
+              <div className="mt-12 bg-gradient-to-r from-primary-50 to-secondary-50 rounded-2xl p-6">
+                <h3 className="text-lg font-semibold text-slate-800 mb-3">Forums You Follow</h3>
+                <div className="flex flex-wrap gap-2">
+                  {followedForums.map((forum) => (
+                    <span
+                      key={forum.id}
+                      className="bg-white text-slate-700 px-3 py-1 rounded-full text-sm font-medium shadow-sm"
+                    >
+                      {forum.name}
+                    </span>
+                  ))}
+                </div>
+                <Link
+                  to="/forums"
+                  className="inline-flex items-center mt-4 text-primary-600 font-semibold hover:text-primary-700 transition-colors duration-200"
+                >
+                  <Eye className="w-4 h-4 mr-2" />
+                  Manage Your Forums
+                </Link>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* AI Assistant Section */}
       <section className="py-16 lg:py-24 bg-gradient-to-br from-accent-50 to-slate-50">

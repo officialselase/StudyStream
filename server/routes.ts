@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { z } from "zod";
 import { storage } from "./storage";
-import { insertUserSchema, insertForumPostSchema, insertForumReplySchema } from "@shared/schema";
+import { insertUserSchema, insertForumPostSchema, insertForumReplySchema, insertForumFollowSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize default forum categories
@@ -72,6 +72,71 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(posts);
     } catch (error) {
       console.error("Error fetching posts by category:", error);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
+  // Forum follow routes
+  app.post("/api/forum-follows", async (req, res) => {
+    try {
+      const { userId, categoryId } = req.body;
+      if (!userId || !categoryId) {
+        return res.status(400).json({ error: "User ID and category ID are required" });
+      }
+
+      const isAlreadyFollowing = await storage.isFollowingForum(userId, categoryId);
+      if (isAlreadyFollowing) {
+        return res.status(400).json({ error: "Already following this forum" });
+      }
+
+      const follow = await storage.followForum(userId, categoryId);
+      res.json(follow);
+    } catch (error) {
+      console.error("Error following forum:", error);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
+  app.delete("/api/forum-follows/:userId/:categoryId", async (req, res) => {
+    try {
+      const { userId, categoryId } = req.params;
+      await storage.unfollowForum(userId, categoryId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error unfollowing forum:", error);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
+  app.get("/api/forum-follows/:userId/check/:categoryId", async (req, res) => {
+    try {
+      const { userId, categoryId } = req.params;
+      const isFollowing = await storage.isFollowingForum(userId, categoryId);
+      res.json({ isFollowing });
+    } catch (error) {
+      console.error("Error checking forum follow status:", error);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
+  app.get("/api/forum-follows/:userId", async (req, res) => {
+    try {
+      const { userId } = req.params;
+      const followedForums = await storage.getUserFollowedForums(userId);
+      res.json(followedForums);
+    } catch (error) {
+      console.error("Error fetching followed forums:", error);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
+  app.get("/api/forum-follows/:userId/posts", async (req, res) => {
+    try {
+      const { userId } = req.params;
+      const posts = await storage.getFollowedForumPosts(userId);
+      res.json(posts);
+    } catch (error) {
+      console.error("Error fetching followed forum posts:", error);
       res.status(500).json({ error: "Internal server error" });
     }
   });
