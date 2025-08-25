@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghana Cancer Lifeline - Your Support Community</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0fdfa',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        },
+                        secondary: {
+                            500: '#10b981',
+                            600: '#059669',
+                        },
+                        accent: {
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="font-inter bg-slate-50 text-slate-700 min-h-screen">
+    <!-- @COMPONENT: NavigationHeader -->
+    <nav class="bg-white shadow-sm border-b border-slate-200 fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo and Title -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center mr-3">
+                            <i data-lucide="heart" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <h1 class="text-xl font-semibold text-slate-800">Ghana Cancer Lifeline</h1>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <button onclick="showPage('home')" class="nav-link active px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200">Home</button>
+                        <button onclick="showPage('information')" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200">Information</button>
+                        <button onclick="showPage('forums')" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200">Forums</button>
+                        <button onclick="showPage('ai-assistant')" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200">AI Assistant</button>
+                        <button onclick="showPage('profile')" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200">Profile</button>
+                        <button onclick="showPage('about')" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200">About</button>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="mobile-menu-button p-2 rounded-lg hover:bg-slate-100">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-slate-200">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <button onclick="showPage('home')" class="mobile-nav-link active block px-3 py-2 rounded-lg text-base font-medium w-full text-left">Home</button>
+                <button onclick="showPage('information')" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium w-full text-left">Information</button>
+                <button onclick="showPage('forums')" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium w-full text-left">Forums</button>
+                <button onclick="showPage('ai-assistant')" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium w-full text-left">AI Assistant</button>
+                <button onclick="showPage('profile')" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium w-full text-left">Profile</button>
+                <button onclick="showPage('about')" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium w-full text-left">About</button>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: NavigationHeader -->
+
+    <main class="pt-16">
+        <!-- @COMPONENT: HomePage -->
+        <div id="home-page" class="page">
+            <!-- Hero Section -->
+            <section class="bg-gradient-to-br from-primary-50 to-slate-100 py-16 lg:py-24">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center">
+                        <div class="lg:col-span-6">
+                            <h1 class="text-4xl lg:text-6xl font-bold text-slate-800 mb-6">
+                                Your <span class="text-primary-500">Lifeline</span> in the Journey Against Cancer
+                            </h1>
+                            <p class="text-xl text-slate-600 mb-8 leading-relaxed">
+                                Join a supportive community of cancer patients, survivors, and caregivers in Ghana. Access reliable information, connect with others, and get AI-powered assistance on your journey.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <button onclick="showPage('forums')" class="px-8 py-4 bg-primary-500 text-white rounded-xl font-semibold hover:bg-primary-600 transition-colors duration-200 flex items-center justify-center">
+                                    <i data-lucide="users" class="w-5 h-5 mr-2"></i>
+                                    Join Community
+                                </button>
+                                <button onclick="showPage('information')" class="px-8 py-4 bg-white text-primary-600 border-2 border-primary-500 rounded-xl font-semibold hover:bg-primary-50 transition-colors duration-200 flex items-center justify-center">
+                                    <i data-lucide="book-open" class="w-5 h-5 mr-2"></i>
+                                    Learn More
+                                </button>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-6 mt-12 lg:mt-0">
+                            <!-- A diverse group of people supporting each other in a warm, hopeful setting -->
+                            <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Supportive community gathering" class="rounded-2xl shadow-2xl w-full h-auto" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Key Value Propositions -->
+            <section class="py-16 lg:py-24">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl lg:text-4xl font-bold text-slate-800 mb-4">How We Support You</h2>
+                        <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                            Our platform combines community support, reliable information, and AI assistance to help you navigate your cancer journey with confidence.
+                        </p>
+                    </div>
+
+                    <div class="grid lg:grid-cols-3 gap-8">
+                        <!-- Community Support -->
+                        <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-200">
+                            <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mb-6">
+                                <i data-lucide="users" class="w-6 h-6 text-primary-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-800 mb-4">Community Support</h3>
+                            <p class="text-slate-600 mb-6 leading-relaxed">
+                                Connect with fellow patients, survivors, and caregivers in specialized forums. Share experiences, ask questions, and find emotional support from those who understand your journey.
+                            </p>
+                            <button onclick="showPage('forums')" class="text-primary-600 font-semibold hover:text-primary-700 transition-colors duration-200 flex items-center">
+                                Explore Forums <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                            </button>
+                        </div>
+
+                        <!-- Reliable Information -->
+                        <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-200">
+                            <div class="w-12 h-12 bg-secondary-100 rounded-xl flex items-center justify-center mb-6">
+                                <i data-lucide="book-open" class="w-6 h-6 text-secondary-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-800 mb-4">Reliable Information</h3>
+                            <p class="text-slate-600 mb-6 leading-relaxed">
+                                Access comprehensive, medically-reviewed information about cancer types, treatments, and coping strategies. Find local Ghanaian healthcare resources and support services.
+                            </p>
+                            <button onclick="showPage('information')" class="text-secondary-600 font-semibold hover:text-secondary-700 transition-colors duration-200 flex items-center">
+                                Browse Resources <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                            </button>
+                        </div>
+
+                        <!-- AI Assistant -->
+                        <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-200">
+                            <div class="w-12 h-12 bg-accent-100 rounded-xl flex items-center justify-center mb-6">
+                                <i data-lucide="bot" class="w-6 h-6 text-accent-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-800 mb-4">AI Assistant</h3>
+                            <p class="text-slate-600 mb-6 leading-relaxed">
+                                Get instant answers to your cancer-related questions from our AI assistant. Receive personalized information and guidance available 24/7 to support your journey.
+                            </p>
+                            <button onclick="showPage('ai-assistant')" class="text-accent-600 font-semibold hover:text-accent-700 transition-colors duration-200 flex items-center">
+                                Try AI Assistant <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Disclaimer -->
+            <section class="bg-amber-50 border-l-4 border-amber-400 py-8">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <i data-lucide="alert-triangle" class="w-6 h-6 text-amber-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-amber-800 mb-2">Important Disclaimer</h3>
+                            <p class="text-amber-700 leading-relaxed">
+                                Ghana Cancer Lifeline is designed for support and information purposes only. This platform does not replace professional medical advice, diagnosis, treatment, or actual human interaction with healthcare professionals. Always consult with qualified medical practitioners for your health decisions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- @END_COMPONENT: HomePage -->
+
+        <!-- @COMPONENT: InformationHubPage -->
+        <div id="information-page" class="page hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <!-- Header -->
+                <div class="mb-12">
+                    <h1 class="text-4xl font-bold text-slate-800 mb-4">Information Hub</h1>
+                    <p class="text-xl text-slate-600 mb-8">
+                        Access reliable, medically-reviewed information about cancer, treatments, and local resources in Ghana.
+                    </p>
+                    
+                    <!-- Search Bar -->
+                    <div class="max-w-2xl">
+                        <div class="relative">
+                            <i data-lucide="search" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                            <input type="text" placeholder="Search for information..." class="w-full pl-12 pr-4 py-4 border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
+                            <button class="absolute right-3 top-1/2 transform -translate-y-1/2 px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors duration-200">
+                                Search
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Information Categories -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                    <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-200 cursor-pointer">
+                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="brain" class="w-6 h-6 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Understanding Cancer</h3>
+                        <p class="text-slate-600 mb-4">Learn about cancer basics, how it develops, and general treatment approaches.</p>
+                        <span class="text-blue-600 font-semibold text-sm">12 Articles</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-200 cursor-pointer">
+                        <div class="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="activity" class="w-6 h-6 text-pink-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Common Cancer Types</h3>
+                        <p class="text-slate-600 mb-4">Detailed information about breast, cervical, prostate, and other common cancers.</p>
+                        <span class="text-pink-600 font-semibold text-sm">18 Articles</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-200 cursor-pointer">
+                        <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="zap" class="w-6 h-6 text-green-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Treatment Options</h3>
+                        <p class="text-slate-600 mb-4">Comprehensive guides on surgery, chemotherapy, radiation, and other treatments.</p>
+                        <span class="text-green-600 font-semibold text-sm">15 Articles</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-200 cursor-pointer">
+                        <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="heart" class="w-6 h-6 text-purple-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Coping & Wellness</h3>
+                        <p class="text-slate-600 mb-4">Mental health support, nutrition guidance, and lifestyle recommendations.</p>
+                        <span class="text-purple-600 font-semibold text-sm">22 Articles</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-200 cursor-pointer">
+                        <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="map-pin" class="w-6 h-6 text-orange-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Local Ghanaian Resources</h3>
+                        <p class="text-slate-600 mb-4">Healthcare facilities, support groups, and financial assistance in Ghana.</p>
+                        <span class="text-orange-600 font-semibold text-sm">8 Articles</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-200 cursor-pointer">
+                        <div class="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="shield" class="w-6 h-6 text-teal-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Prevention & Screening</h3>
+                        <p class="text-slate-600 mb-4">Early detection methods, screening guidelines, and prevention strategies.</p>
+                        <span class="text-teal-600 font-semibold text-sm">14 Articles</span>
+                    </div>
+                </div>
+
+                <!-- Resource Directory -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6">Resource Directory</h2>
+                    <div class="space-y-6">
+                        <div class="border-l-4 border-primary-500 pl-6">
+                            <h3 class="text-lg font-semibold text-slate-800 mb-2">Korle-Bu Teaching Hospital - National Cancer Center</h3>
+                            <p class="text-slate-600 mb-2">Ghana's premier cancer treatment facility offering comprehensive oncology services.</p>
+                            <div class="flex flex-wrap gap-4 text-sm text-slate-500">
+                                <span class="flex items-center"><i data-lucide="map-pin" class="w-4 h-4 mr-1"></i>Accra, Ghana</span>
+                                <span class="flex items-center"><i data-lucide="phone" class="w-4 h-4 mr-1"></i>+233 30 202 3820</span>
+                            </div>
+                        </div>
+
+                        <div class="border-l-4 border-secondary-500 pl-6" data-mock="true">
+                            <h3 class="text-lg font-semibold text-slate-800 mb-2">Peace and Love Hospital</h3>
+                            <p class="text-slate-600 mb-2">Specialized cancer care with modern radiotherapy and chemotherapy facilities.</p>
+                            <div class="flex flex-wrap gap-4 text-sm text-slate-500">
+                                <span class="flex items-center"><i data-lucide="map-pin" class="w-4 h-4 mr-1"></i>Kumasi, Ghana</span>
+                                <span class="flex items-center"><i data-lucide="phone" class="w-4 h-4 mr-1"></i>+233 32 202 4567</span>
+                            </div>
+                        </div>
+
+                        <div class="border-l-4 border-accent-500 pl-6" data-mock="true">
+                            <h3 class="text-lg font-semibold text-slate-800 mb-2">Ghana Cancer Society</h3>
+                            <p class="text-slate-600 mb-2">Non-profit organization providing support, advocacy, and awareness programs.</p>
+                            <div class="flex flex-wrap gap-4 text-sm text-slate-500">
+                                <span class="flex items-center"><i data-lucide="globe" class="w-4 h-4 mr-1"></i>www.ghanacancersociety.org</span>
+                                <span class="flex items-center"><i data-lucide="mail" class="w-4 h-4 mr-1"></i>info@ghanacancersociety.org</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disclaimer -->
+                <div class="mt-12 bg-amber-50 border-l-4 border-amber-400 p-6 rounded-r-xl">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-amber-700">
+                                All information provided is for general knowledge and educational purposes only. This content is not a substitute for professional medical advice, diagnosis, or treatment. Always consult with qualified healthcare professionals for medical decisions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: InformationHubPage -->
+
+        <!-- @COMPONENT: ForumsPage -->
+        <div id="forums-page" class="page hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <!-- Header -->
+                <div class="mb-12">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h1 class="text-4xl font-bold text-slate-800 mb-4">Community Forums</h1>
+                            <p class="text-xl text-slate-600">
+                                Connect with others who understand your journey. Share experiences, ask questions, and offer support.
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-xl p-4 shadow-lg border border-slate-200">
+                            <div class="text-sm text-slate-500 mb-1">Logged in as:</div>
+                            <div class="font-semibold text-slate-800" data-bind="user.userId">user_abc123xyz</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Search and Filter -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <div class="flex-1">
+                            <div class="relative">
+                                <i data-lucide="search" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                                <input type="text" placeholder="Search forums..." class="w-full pl-12 pr-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
+                            </div>
+                        </div>
+                        <select class="px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
+                            <option>All Categories</option>
+                            <option>Most Active</option>
+                            <option>Recent Posts</option>
+                            <option>Popular Topics</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Forum Categories -->
+                <div class="grid lg:grid-cols-2 gap-8 mb-12">
+                    <!-- General Support -->
+                    <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-200">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mr-4">
+                                <i data-lucide="users" class="w-6 h-6 text-primary-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800">General Cancer Support</h3>
+                                <p class="text-sm text-slate-500">1,234 posts • 456 members</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 mb-4">General discussions about cancer journey, experiences, and mutual support.</p>
+                        <div class="flex items-center justify-between">
+                            <button onclick="showForumPosts('general')" class="text-primary-600 font-semibold hover:text-primary-700 transition-colors duration-200 flex items-center">
+                                View Forum <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                            </button>
+                            <span class="text-xs text-slate-400">Last post: 2 hours ago</span>
+                        </div>
+                    </div>
+
+                    <!-- Breast Cancer -->
+                    <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-200">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center mr-4">
+                                <i data-lucide="heart" class="w-6 h-6 text-pink-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800">Breast Cancer Forum</h3>
+                                <p class="text-sm text-slate-500">892 posts • 234 members</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 mb-4">Support and information specifically for breast cancer patients and survivors.</p>
+                        <div class="flex items-center justify-between">
+                            <button onclick="showForumPosts('breast-cancer')" class="text-pink-600 font-semibold hover:text-pink-700 transition-colors duration-200 flex items-center">
+                                View Forum <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                            </button>
+                            <span class="text-xs text-slate-400">Last post: 4 hours ago</span>
+                        </div>
+                    </div>
+
+                    <!-- Caregivers Corner -->
+                    <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-200">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mr-4">
+                                <i data-lucide="hand-heart" class="w-6 h-6 text-green-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800">Caregivers' Corner</h3>
+                                <p class="text-sm text-slate-500">567 posts • 189 members</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 mb-4">A dedicated space for caregivers to share experiences, advice, and support.</p>
+                        <div class="flex items-center justify-between">
+                            <button onclick="showForumPosts('caregivers')" class="text-green-600 font-semibold hover:text-green-700 transition-colors duration-200 flex items-center">
+                                View Forum <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                            </button>
+                            <span class="text-xs text-slate-400">Last post: 1 hour ago</span>
+                        </div>
+                    </div>
+
+                    <!-- Survivor Stories -->
+                    <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-200">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center mr-4">
+                                <i data-lucide="star" class="w-6 h-6 text-yellow-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800">Survivor Stories</h3>
+                                <p class="text-sm text-slate-500">324 posts • 156 members</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 mb-4">Inspiring testimonials and stories of hope from cancer survivors.</p>
+                        <div class="flex items-center justify-between">
+                            <button onclick="showForumPosts('survivors')" class="text-yellow-600 font-semibold hover:text-yellow-700 transition-colors duration-200 flex items-center">
+                                View Forum <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                            </button>
+                            <span class="text-xs text-slate-400">Last post: 6 hours ago</span>
+                        </div>
+                    </div>
+
+                    <!-- Mental Health Support -->
+                    <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-200">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mr-4">
+                                <i data-lucide="brain" class="w-6 h-6 text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800">Mental Health Support</h3>
+                                <p class="text-sm text-slate-500">445 posts • 203 members</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 mb-4">Discussions on coping mechanisms, anxiety, depression, and emotional wellness.</p>
+                        <div class="flex items-center justify-between">
+                            <button onclick="showForumPosts('mental-health')" class="text-purple-600 font-semibold hover:text-purple-700 transition-colors duration-200 flex items-center">
+                                View Forum <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                            </button>
+                            <span class="text-xs text-slate-400">Last post: 3 hours ago</span>
+                        </div>
+                    </div>
+
+                    <!-- Ghana-Specific Support -->
+                    <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-200">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mr-4">
+                                <i data-lucide="map-pin" class="w-6 h-6 text-orange-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800">Ghana-Specific Support</h3>
+                                <p class="text-sm text-slate-500">278 posts • 98 members</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 mb-4">Local resources, healthcare navigation, and Ghana-specific cancer experiences.</p>
+                        <div class="flex items-center justify-between">
+                            <button onclick="showForumPosts('ghana')" class="text-orange-600 font-semibold hover:text-orange-700 transition-colors duration-200 flex items-center">
+                                View Forum <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                            </button>
+                            <span class="text-xs text-slate-400">Last post: 5 hours ago</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Posts -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6">Recent Forum Posts</h2>
+                    <div class="space-y-6" data-mock="true">
+                        <div class="border-b border-slate-200 pb-6">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-lg font-semibold text-slate-800 hover:text-primary-600 cursor-pointer">
+                                    Just finished my first chemo session - what to expect next?
+                                </h3>
+                                <span class="text-sm text-slate-500 whitespace-nowrap ml-4">2 hours ago</span>
+                            </div>
+                            <p class="text-slate-600 mb-3">
+                                Hi everyone, I just completed my first chemotherapy session yesterday and I'm feeling anxious about what comes next. The nurses were wonderful but I'd love to hear from others who have been through this...
+                            </p>
+                            <div class="flex items-center justify-between text-sm text-slate-500">
+                                <span>Posted by: <strong data-bind="user.displayName">user_def456</strong> in <strong>General Cancer Support</strong></span>
+                                <div class="flex items-center space-x-4">
+                                    <span class="flex items-center"><i data-lucide="message-circle" class="w-4 h-4 mr-1"></i>12 replies</span>
+                                    <span class="flex items-center"><i data-lucide="heart" class="w-4 h-4 mr-1"></i>8 likes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-b border-slate-200 pb-6">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-lg font-semibold text-slate-800 hover:text-primary-600 cursor-pointer">
+                                    Celebrating 2 years cancer-free today! 🎉
+                                </h3>
+                                <span class="text-sm text-slate-500 whitespace-nowrap ml-4">4 hours ago</span>
+                            </div>
+                            <p class="text-slate-600 mb-3">
+                                I wanted to share this milestone with our wonderful community. Two years ago, I received my breast cancer diagnosis and felt so lost. This forum has been such a source of strength...
+                            </p>
+                            <div class="flex items-center justify-between text-sm text-slate-500">
+                                <span>Posted by: <strong data-bind="user.displayName">survivor_hope</strong> in <strong>Survivor Stories</strong></span>
+                                <div class="flex items-center space-x-4">
+                                    <span class="flex items-center"><i data-lucide="message-circle" class="w-4 h-4 mr-1"></i>28 replies</span>
+                                    <span class="flex items-center"><i data-lucide="heart" class="w-4 h-4 mr-1"></i>45 likes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-lg font-semibold text-slate-800 hover:text-primary-600 cursor-pointer">
+                                    Looking for recommendations for oncologists in Kumasi
+                                </h3>
+                                <span class="text-sm text-slate-500 whitespace-nowrap ml-4">1 day ago</span>
+                            </div>
+                            <p class="text-slate-600 mb-3">
+                                My father was recently diagnosed and we're looking for experienced oncologists in the Kumasi area. Has anyone had good experiences with doctors there? Any recommendations would be greatly appreciated...
+                            </p>
+                            <div class="flex items-center justify-between text-sm text-slate-500">
+                                <span>Posted by: <strong data-bind="user.displayName">caring_son</strong> in <strong>Ghana-Specific Support</strong></span>
+                                <div class="flex items-center space-x-4">
+                                    <span class="flex items-center"><i data-lucide="message-circle" class="w-4 h-4 mr-1"></i>6 replies</span>
+                                    <span class="flex items-center"><i data-lucide="heart" class="w-4 h-4 mr-1"></i>3 likes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 text-center">
+                        <button class="px-6 py-3 bg-primary-500 text-white rounded-xl font-semibold hover:bg-primary-600 transition-colors duration-200 flex items-center mx-auto">
+                            <i data-lucide="plus" class="w-5 h-5 mr-2"></i>
+                            Create New Post
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Forum Disclaimer -->
+                <div class="mt-12 bg-amber-50 border-l-4 border-amber-400 p-6 rounded-r-xl">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-sm font-semibold text-amber-800 mb-2">Forum Guidelines</h3>
+                            <p class="text-amber-700 text-sm">
+                                Please remember that advice shared in these forums comes from fellow community members and is not professional medical advice. Always consult with your healthcare provider for medical decisions. Be respectful, supportive, and maintain privacy by not sharing personal medical details.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: ForumsPage -->
+
+        <!-- @COMPONENT: AIAssistantPage -->
+        <div id="ai-assistant-page" class="page hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <!-- Header -->
+                <div class="text-center mb-12">
+                    <div class="w-16 h-16 bg-accent-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="bot" class="w-8 h-8 text-accent-600"></i>
+                    </div>
+                    <h1 class="text-4xl font-bold text-slate-800 mb-4">AI Cancer Support Assistant</h1>
+                    <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+                        Get instant, reliable answers to your cancer-related questions. Available 24/7 to provide information and support.
+                    </p>
+                </div>
+
+                <!-- Disclaimer -->
+                <div class="bg-amber-50 border-l-4 border-amber-400 p-6 rounded-r-xl mb-8">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-sm font-semibold text-amber-800 mb-2">Important Notice</h3>
+                            <p class="text-amber-700 text-sm">
+                                AI responses are for informational purposes only and do not constitute medical advice. This AI cannot replace consultation with qualified healthcare professionals. Always seek professional medical advice for health-related decisions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Interface -->
+                <div class="bg-white rounded-2xl shadow-lg min-h-[600px] flex flex-col">
+                    <!-- Chat Header -->
+                    <div class="border-b border-slate-200 p-6">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-accent-100 rounded-xl flex items-center justify-center mr-4">
+                                <i data-lucide="bot" class="w-5 h-5 text-accent-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-slate-800">Cancer Support AI</h3>
+                                <p class="text-sm text-slate-500">Ready to help with your questions</p>
+                            </div>
+                            <div class="ml-auto">
+                                <div class="flex items-center text-sm text-green-600">
+                                    <div class="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                                    Online
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Messages -->
+                    <div class="flex-1 p-6 overflow-y-auto" id="chat-messages">
+                        <!-- Welcome Message -->
+                        <div class="flex items-start mb-6">
+                            <div class="w-8 h-8 bg-accent-100 rounded-xl flex items-center justify-center mr-3 flex-shrink-0">
+                                <i data-lucide="bot" class="w-4 h-4 text-accent-600"></i>
+                            </div>
+                            <div class="bg-slate-100 rounded-2xl rounded-tl-md p-4 max-w-md">
+                                <p class="text-slate-800">
+                                    Hello! I'm here to help answer your cancer-related questions. You can ask me about symptoms, treatments, coping strategies, or local resources in Ghana. What would you like to know?
+                                </p>
+                                <span class="text-xs text-slate-500 mt-2 block">AI Assistant • Just now</span>
+                            </div>
+                        </div>
+
+                        <!-- Sample conversation for demo -->
+                        <div id="demo-messages" class="space-y-6" style="display: none;">
+                            <!-- User Message -->
+                            <div class="flex items-start justify-end mb-6">
+                                <div class="bg-primary-500 text-white rounded-2xl rounded-tr-md p-4 max-w-md">
+                                    <p>What are common side effects of chemotherapy?</p>
+                                    <span class="text-xs text-primary-100 mt-2 block">You • 2 minutes ago</span>
+                                </div>
+                                <div class="w-8 h-8 bg-primary-100 rounded-xl flex items-center justify-center ml-3 flex-shrink-0">
+                                    <i data-lucide="user" class="w-4 h-4 text-primary-600"></i>
+                                </div>
+                            </div>
+
+                            <!-- AI Response -->
+                            <div class="flex items-start mb-6">
+                                <div class="w-8 h-8 bg-accent-100 rounded-xl flex items-center justify-center mr-3 flex-shrink-0">
+                                    <i data-lucide="bot" class="w-4 h-4 text-accent-600"></i>
+                                </div>
+                                <div class="bg-slate-100 rounded-2xl rounded-tl-md p-4 max-w-lg">
+                                    <p class="text-slate-800 mb-3">
+                                        Chemotherapy can cause various side effects, though not everyone experiences all of them. Common side effects include:
+                                    </p>
+                                    <ul class="text-slate-800 space-y-1 mb-3">
+                                        <li>• Fatigue and weakness</li>
+                                        <li>• Nausea and vomiting</li>
+                                        <li>• Hair loss</li>
+                                        <li>• Decreased blood cell counts</li>
+                                        <li>• Increased infection risk</li>
+                                        <li>• Mouth sores</li>
+                                        <li>• Changes in appetite</li>
+                                    </ul>
+                                    <p class="text-slate-800">
+                                        Remember that your medical team can help manage these effects with medications and supportive care. Always discuss any concerns with your oncologist.
+                                    </p>
+                                    <span class="text-xs text-slate-500 mt-2 block">AI Assistant • 1 minute ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Example Prompts -->
+                    <div class="border-t border-slate-200 p-6">
+                        <h4 class="text-sm font-semibold text-slate-700 mb-4">Try asking about:</h4>
+                        <div class="grid sm:grid-cols-2 gap-3 mb-6">
+                            <button onclick="sendExamplePrompt(this)" class="text-left p-3 bg-slate-50 hover:bg-slate-100 rounded-xl transition-colors duration-200 text-sm">
+                                "What are common side effects of chemotherapy?"
+                            </button>
+                            <button onclick="sendExamplePrompt(this)" class="text-left p-3 bg-slate-50 hover:bg-slate-100 rounded-xl transition-colors duration-200 text-sm">
+                                "Where can I find cancer screening centers in Accra?"
+                            </button>
+                            <button onclick="sendExamplePrompt(this)" class="text-left p-3 bg-slate-50 hover:bg-slate-100 rounded-xl transition-colors duration-200 text-sm">
+                                "How can I manage stress during treatment?"
+                            </button>
+                            <button onclick="sendExamplePrompt(this)" class="text-left p-3 bg-slate-50 hover:bg-slate-100 rounded-xl transition-colors duration-200 text-sm">
+                                "What support groups are available in Ghana?"
+                            </button>
+                        </div>
+
+                        <!-- Message Input -->
+                        <div class="flex gap-3">
+                            <input 
+                                type="text" 
+                                id="chat-input"
+                                placeholder="Type your question here..." 
+                                class="flex-1 px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-accent-500 focus:border-accent-500"
+                                onkeypress="handleChatKeyPress(event)"
+                            >
+                            <button 
+                                onclick="sendChatMessage()" 
+                                class="px-6 py-3 bg-accent-500 text-white rounded-xl hover:bg-accent-600 transition-colors duration-200 flex items-center"
+                                id="send-button"
+                            >
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: AIAssistantPage -->
+
+        <!-- @COMPONENT: ProfilePage -->
+        <div id="profile-page" class="page hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <!-- Header -->
+                <div class="mb-12">
+                    <h1 class="text-4xl font-bold text-slate-800 mb-4">User Profile</h1>
+                    <p class="text-xl text-slate-600">Manage your account and view your activity on Ghana Cancer Lifeline.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- Profile Info -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-2xl p-8 shadow-lg">
+                            <div class="text-center mb-6">
+                                <div class="w-20 h-20 bg-primary-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i data-lucide="user" class="w-10 h-10 text-primary-600"></i>
+                                </div>
+                                <h2 class="text-xl font-bold text-slate-800 mb-2" data-bind="user.userId">user_abc123xyz</h2>
+                                <p class="text-slate-600">Community Member</p>
+                            </div>
+                            
+                            <div class="space-y-4 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500">Member since:</span>
+                                    <span class="text-slate-800 font-medium" data-mock="true">March 2024</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500">Forum posts:</span>
+                                    <span class="text-slate-800 font-medium" data-mock="true">12</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500">Helpful responses:</span>
+                                    <span class="text-slate-800 font-medium" data-mock="true">8</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500">Status:</span>
+                                    <span class="text-green-600 font-medium">Active</span>
+                                </div>
+                            </div>
+
+                            <button class="w-full mt-6 px-4 py-3 bg-primary-500 text-white rounded-xl font-semibold hover:bg-primary-600 transition-colors duration-200">
+                                Edit Profile
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Activity and Settings -->
+                    <div class="lg:col-span-2 space-y-8">
+                        <!-- Recent Activity -->
+                        <div class="bg-white rounded-2xl p-8 shadow-lg">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-6">Recent Activity</h3>
+                            <div class="space-y-6" data-mock="true">
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i data-lucide="message-circle" class="w-4 h-4 text-green-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-slate-800 font-medium">Posted in Breast Cancer Forum</p>
+                                        <p class="text-slate-600 text-sm">"Thank you all for the support during my treatment"</p>
+                                        <p class="text-slate-400 text-xs">2 hours ago</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-blue-100 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i data-lucide="heart" class="w-4 h-4 text-blue-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-slate-800 font-medium">Liked a post in General Support</p>
+                                        <p class="text-slate-600 text-sm">"Managing anxiety during treatment"</p>
+                                        <p class="text-slate-400 text-xs">1 day ago</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-purple-100 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i data-lucide="bot" class="w-4 h-4 text-purple-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-slate-800 font-medium">Used AI Assistant</p>
+                                        <p class="text-slate-600 text-sm">Asked about nutrition during chemotherapy</p>
+                                        <p class="text-slate-400 text-xs">3 days ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- My Posts -->
+                        <div class="bg-white rounded-2xl p-8 shadow-lg">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-2xl font-bold text-slate-800">My Forum Posts</h3>
+                                <button class="px-4 py-2 bg-primary-500 text-white rounded-lg font-medium hover:bg-primary-600 transition-colors duration-200">
+                                    Create New Post
+                                </button>
+                            </div>
+                            <div class="space-y-6" data-mock="true">
+                                <div class="border-l-4 border-primary-500 pl-6">
+                                    <h4 class="text-lg font-semibold text-slate-800 mb-2">Thank you all for the support during my treatment</h4>
+                                    <p class="text-slate-600 mb-3">I wanted to express my gratitude to this amazing community. The support and encouragement I've received here has been invaluable during my chemotherapy sessions...</p>
+                                    <div class="flex items-center text-sm text-slate-500 space-x-4">
+                                        <span>Breast Cancer Forum</span>
+                                        <span>•</span>
+                                        <span>2 hours ago</span>
+                                        <span>•</span>
+                                        <span class="flex items-center"><i data-lucide="message-circle" class="w-4 h-4 mr-1"></i>15 replies</span>
+                                        <span class="flex items-center"><i data-lucide="heart" class="w-4 h-4 mr-1"></i>23 likes</span>
+                                    </div>
+                                </div>
+
+                                <div class="border-l-4 border-green-500 pl-6">
+                                    <h4 class="text-lg font-semibold text-slate-800 mb-2">Looking for support group recommendations in Accra</h4>
+                                    <p class="text-slate-600 mb-3">Hi everyone, I'm newly diagnosed and looking for in-person support groups in the Accra area. Has anyone had good experiences with local groups they could recommend?</p>
+                                    <div class="flex items-center text-sm text-slate-500 space-x-4">
+                                        <span>Ghana-Specific Support</span>
+                                        <span>•</span>
+                                        <span>5 days ago</span>
+                                        <span>•</span>
+                                        <span class="flex items-center"><i data-lucide="message-circle" class="w-4 h-4 mr-1"></i>8 replies</span>
+                                        <span class="flex items-center"><i data-lucide="heart" class="w-4 h-4 mr-1"></i>12 likes</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Settings -->
+                        <div class="bg-white rounded-2xl p-8 shadow-lg">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-6">Settings</h3>
+                            <div class="space-y-6">
+                                <div>
+                                    <h4 class="text-lg font-semibold text-slate-800 mb-4">Notifications</h4>
+                                    <div class="space-y-4">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" checked class="w-4 h-4 text-primary-600 bg-gray-100 border-gray-300 rounded focus:ring-primary-500 focus:ring-2">
+                                            <span class="ml-3 text-slate-700">Email notifications for forum replies</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" class="w-4 h-4 text-primary-600 bg-gray-100 border-gray-300 rounded focus:ring-primary-500 focus:ring-2">
+                                            <span class="ml-3 text-slate-700">Weekly community updates</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" checked class="w-4 h-4 text-primary-600 bg-gray-100 border-gray-300 rounded focus:ring-primary-500 focus:ring-2">
+                                            <span class="ml-3 text-slate-700">New resource notifications</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h4 class="text-lg font-semibold text-slate-800 mb-4">Privacy</h4>
+                                    <div class="space-y-4">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" checked class="w-4 h-4 text-primary-600 bg-gray-100 border-gray-300 rounded focus:ring-primary-500 focus:ring-2">
+                                            <span class="ml-3 text-slate-700">Show my posts in community activity</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" class="w-4 h-4 text-primary-600 bg-gray-100 border-gray-300 rounded focus:ring-primary-500 focus:ring-2">
+                                            <span class="ml-3 text-slate-700">Allow direct messages from other users</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="mt-6 px-6 py-3 bg-primary-500 text-white rounded-xl font-semibold hover:bg-primary-600 transition-colors duration-200">
+                                Save Settings
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: ProfilePage -->
+
+        <!-- @COMPONENT: AboutPage -->
+        <div id="about-page" class="page hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <!-- Header -->
+                <div class="text-center mb-16">
+                    <h1 class="text-4xl font-bold text-slate-800 mb-4">About Ghana Cancer Lifeline</h1>
+                    <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                        We're dedicated to creating a supportive online community for cancer patients, survivors, and caregivers in Ghana.
+                    </p>
+                </div>
+
+                <!-- Mission & Vision -->
+                <div class="grid md:grid-cols-2 gap-8 mb-16">
+                    <div class="bg-white rounded-2xl p-8 shadow-lg">
+                        <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="target" class="w-6 h-6 text-primary-600"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-slate-800 mb-4">Our Mission</h2>
+                        <p class="text-slate-600 leading-relaxed">
+                            To provide a compassionate, reliable, and accessible platform where individuals affected by cancer in Ghana can find support, share experiences, access accurate information, and connect with others who understand their journey.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-8 shadow-lg">
+                        <div class="w-12 h-12 bg-secondary-100 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="eye" class="w-6 h-6 text-secondary-600"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-slate-800 mb-4">Our Vision</h2>
+                        <p class="text-slate-600 leading-relaxed">
+                            To become the leading digital lifeline for cancer support in Ghana, fostering hope, empowerment, and healing through community connection, reliable information, and innovative support tools.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Values -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg mb-16">
+                    <h2 class="text-3xl font-bold text-slate-800 mb-8 text-center">Our Values</h2>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="heart" class="w-8 h-8 text-blue-600"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-2">Compassion</h3>
+                            <p class="text-slate-600 text-sm">Approaching every interaction with empathy and understanding</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="shield-check" class="w-8 h-8 text-green-600"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-2">Trust</h3>
+                            <p class="text-slate-600 text-sm">Providing reliable, medically-reviewed information and maintaining privacy</p>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="users" class="w-8 h-8 text-purple-600"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-2">Community</h3>
+                            <p class="text-slate-600 text-sm">Building connections that provide strength and hope</p>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="unlock" class="w-8 h-8 text-orange-600"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-2">Accessibility</h3>
+                            <p class="text-slate-600 text-sm">Ensuring our platform is available to all who need support</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- What We Offer -->
+                <div class="bg-slate-50 rounded-2xl p-8 mb-16">
+                    <h2 class="text-3xl font-bold text-slate-800 mb-8 text-center">What We Offer</h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-primary-100 rounded-xl flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                <i data-lucide="users" class="w-5 h-5 text-primary-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-800 mb-2">Specialized Support Forums</h3>
+                                <p class="text-slate-600">Connect with others in dedicated spaces for different cancer types, caregivers, survivors, and those seeking emotional support.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-secondary-100 rounded-xl flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                <i data-lucide="book-open" class="w-5 h-5 text-secondary-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-800 mb-2">Comprehensive Information Hub</h3>
+                                <p class="text-slate-600">Access medically-reviewed articles, treatment information, and a directory of Ghanaian healthcare resources and support organizations.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-accent-100 rounded-xl flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                <i data-lucide="bot" class="w-5 h-5 text-accent-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-800 mb-2">AI-Powered Support Assistant</h3>
+                                <p class="text-slate-600">Get instant, reliable answers to cancer-related questions from our AI assistant, available 24/7 to provide information and guidance.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-green-100 rounded-xl flex items-center justify-center mr-4 flex-shrink-0 mt-1">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-800 mb-2">Local Ghana Focus</h3>
+                                <p class="text-slate-600">Tailored content addressing the unique challenges and resources available for cancer care in Ghana.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg text-center">
+                    <h2 class="text-3xl font-bold text-slate-800 mb-8">Get in Touch</h2>
+                    <p class="text-slate-600 mb-8 max-w-2xl mx-auto">
+                        Have questions, suggestions, or need support? We're here to help. Reach out to our team and we'll get back to you as soon as possible.
+                    </p>
+                    
+                    <div class="grid sm:grid-cols-3 gap-6 mb-8" data-mock="true">
+                        <div>
+                            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="mail" class="w-6 h-6 text-blue-600"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-slate-800 mb-2">Email</h3>
+                            <p class="text-slate-600">support@ghanacancerlifeline.org</p>
+                        </div>
+
+                        <div>
+                            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="phone" class="w-6 h-6 text-green-600"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-slate-800 mb-2">Phone</h3>
+                            <p class="text-slate-600">+233 20 123 4567</p>
+                        </div>
+
+                        <div>
+                            <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="map-pin" class="w-6 h-6 text-purple-600"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-slate-800 mb-2">Location</h3>
+                            <p class="text-slate-600">Accra, Ghana</p>
+                        </div>
+                    </div>
+
+                    <button class="px-8 py-4 bg-primary-500 text-white rounded-xl font-semibold hover:bg-primary-600 transition-colors duration-200">
+                        Contact Us
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: AboutPage -->
+    </main>
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-slate-800 text-slate-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center mr-3">
+                            <i data-lucide="heart" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Ghana Cancer Lifeline</h3>
+                    </div>
+                    <p class="text-slate-400 mb-4 max-w-md">
+                        Supporting cancer patients, survivors, and caregivers across Ghana with community, information, and hope.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-slate-600 transition-colors duration-200">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-slate-600 transition-colors duration-200">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-slate-600 transition-colors duration-200">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><button onclick="showPage('home')" class="hover:text-white transition-colors duration-200">Home</button></li>
+                        <li><button onclick="showPage('information')" class="hover:text-white transition-colors duration-200">Information Hub</button></li>
+                        <li><button onclick="showPage('forums')" class="hover:text-white transition-colors duration-200">Forums</button></li>
+                        <li><button onclick="showPage('ai-assistant')" class="hover:text-white transition-colors duration-200">AI Assistant</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><button onclick="showPage('about')" class="hover:text-white transition-colors duration-200">About Us</button></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-700 pt-8 mt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-slate-400 text-sm">
+                        © 2024 Ghana Cancer Lifeline. All rights reserved.
+                    </p>
+                    <p class="text-slate-400 text-sm mt-2 md:mt-0">
+                        This platform does not replace professional medical advice.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Page navigation functionality
+        // TODO: Replace with proper React Router implementation
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.add('hidden');
+            });
+
+            // Show selected page
+            const targetPage = document.getElementById(pageId + '-page');
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+
+            // Update navigation active state
+            updateNavigation(pageId);
+
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.add('hidden');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function updateNavigation(activePageId) {
+            // Update desktop navigation
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Update mobile navigation
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+            mobileNavLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Add active class to current page button
+            const desktopActiveLink = Array.from(navLinks).find(link => 
+                link.textContent.toLowerCase().replace(/\s+/g, '-') === activePageId ||
+                (activePageId === 'home' && link.textContent === 'Home') ||
+                (activePageId === 'information' && link.textContent === 'Information') ||
+                (activePageId === 'forums' && link.textContent === 'Forums') ||
+                (activePageId === 'ai-assistant' && link.textContent === 'AI Assistant') ||
+                (activePageId === 'profile' && link.textContent === 'Profile') ||
+                (activePageId === 'about' && link.textContent === 'About')
+            );
+
+            const mobileActiveLink = Array.from(mobileNavLinks).find(link => 
+                link.textContent.toLowerCase().replace(/\s+/g, '-') === activePageId ||
+                (activePageId === 'home' && link.textContent === 'Home') ||
+                (activePageId === 'information' && link.textContent === 'Information') ||
+                (activePageId === 'forums' && link.textContent === 'Forums') ||
+                (activePageId === 'ai-assistant' && link.textContent === 'AI Assistant') ||
+                (activePageId === 'profile' && link.textContent === 'Profile') ||
+                (activePageId === 'about' && link.textContent === 'About')
+            );
+
+            if (desktopActiveLink) desktopActiveLink.classList.add('active');
+            if (mobileActiveLink) mobileActiveLink.classList.add('active');
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Forum functionality
+        function showForumPosts(forumType) {
+            // TODO: Implement forum post display functionality
+            // This would typically load posts from Firestore for the specific forum category
+            console.log('Loading posts for forum:', forumType);
+            alert('Forum post functionality would be implemented here with Firebase/Firestore integration');
+        }
+
+        // AI Chat functionality
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            // Add user message to chat
+            addChatMessage(message, 'user');
+            input.value = '';
+
+            // Show loading state
+            showChatLoading();
+
+            // Simulate AI response (in real implementation, this would call an AI service)
+            setTimeout(() => {
+                hideChatLoading();
+                const aiResponse = generateMockAIResponse(message);
+                addChatMessage(aiResponse, 'ai');
+            }, 2000);
+        }
+
+        function sendExamplePrompt(button) {
+            const prompt = button.textContent.replace(/"/g, '');
+            document.getElementById('chat-input').value = prompt;
+            sendChatMessage();
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        function addChatMessage(message, sender) {
+            const chatMessages = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            
+            if (sender === 'user') {
+                messageDiv.innerHTML = `
+                    <div class="flex items-start justify-end mb-6">
+                        <div class="bg-primary-500 text-white rounded-2xl rounded-tr-md p-4 max-w-lg">
+                            <p>${message}</p>
+                            <span class="text-xs text-primary-100 mt-2 block">You • Just now</span>
+                        </div>
+                        <div class="w-8 h-8 bg-primary-100 rounded-xl flex items-center justify-center ml-3 flex-shrink-0">
+                            <i data-lucide="user" class="w-4 h-4 text-primary-600"></i>
+                        </div>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="flex items-start mb-6">
+                        <div class="w-8 h-8 bg-accent-100 rounded-xl flex items-center justify-center mr-3 flex-shrink-0">
+                            <i data-lucide="bot" class="w-4 h-4 text-accent-600"></i>
+                        </div>
+                        <div class="bg-slate-100 rounded-2xl rounded-tl-md p-4 max-w-lg">
+                            <p class="text-slate-800">${message}</p>
+                            <span class="text-xs text-slate-500 mt-2 block">AI Assistant • Just now</span>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            lucide.createIcons();
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showChatLoading() {
+            const chatMessages = document.getElementById('chat-messages');
+            const loadingDiv = document.createElement('div');
+            loadingDiv.id = 'loading-message';
+            loadingDiv.innerHTML = `
+                <div class="flex items-start mb-6">
+                    <div class="w-8 h-8 bg-accent-100 rounded-xl flex items-center justify-center mr-3 flex-shrink-0">
+                        <i data-lucide="bot" class="w-4 h-4 text-accent-600"></i>
+                    </div>
+                    <div class="bg-slate-100 rounded-2xl rounded-tl-md p-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-slate-400 rounded-full animate-bounce"></div>
+                            <div class="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                            <div class="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            chatMessages.appendChild(loadingDiv);
+            lucide.createIcons();
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function hideChatLoading() {
+            const loadingMessage = document.getElementById('loading-message');
+            if (loadingMessage) {
+                loadingMessage.remove();
+            }
+        }
+
+        function generateMockAIResponse(userMessage) {
+            // TODO: Replace with actual AI service integration (e.g., Gemini API)
+            const responses = {
+                'chemo': 'Chemotherapy can cause various side effects including fatigue, nausea, hair loss, and increased infection risk. Your medical team can help manage these with supportive medications and care plans. Always discuss specific concerns with your oncologist.',
+                'screening': 'In Accra, you can find cancer screening at Korle-Bu Teaching Hospital, 37 Military Hospital, and several private facilities. The Ghana Health Service also runs community screening programs. Would you like specific contact information?',
+                'stress': 'Managing stress during treatment is important for your overall well-being. Consider meditation, gentle exercise, support groups, and talking with counselors. Many find that connecting with others who understand their experience helps significantly.',
+                'support': 'Ghana has several support groups including the Ghana Cancer Society and various hospital-based groups. Online communities like ours also provide 24/7 peer support. Local churches and community centers often host support meetings as well.'
+            };
+
+            const lowerMessage = userMessage.toLowerCase();
+            
+            if (lowerMessage.includes('chemo') || lowerMessage.includes('side effect')) {
+                return responses.chemo;
+            } else if (lowerMessage.includes('screening') || lowerMessage.includes('accra')) {
+                return responses.screening;
+            } else if (lowerMessage.includes('stress') || lowerMessage.includes('manage')) {
+                return responses.stress;
+            } else if (lowerMessage.includes('support') || lowerMessage.includes('group')) {
+                return responses.support;
+            }
+
+            return "Thank you for your question. While I can provide general information about cancer-related topics, I'd recommend discussing specific medical concerns with your healthcare provider. Is there a particular aspect of cancer care or support you'd like to know more about?";
+        }
+
+        // Add CSS for active navigation states
+        const style = document.createElement('style');
+        style.textContent = `
+            .nav-link.active {
+                background-color: #14b8a6;
+                color: white;
+            }
+            .nav-link {
+                color: #64748b;
+            }
+            .nav-link:hover {
+                background-color: #f1f5f9;
+                color: #334155;
+            }
+            .nav-link.active:hover {
+                background-color: #0d9488;
+                color: white;
+            }
+            .mobile-nav-link.active {
+                background-color: #14b8a6;
+                color: white;
+            }
+            .mobile-nav-link {
+                color: #64748b;
+            }
+            .mobile-nav-link:hover {
+                background-color: #f1f5f9;
+                color: #334155;
+            }
+            .mobile-nav-link.active:hover {
+                background-color: #0d9488;
+                color: white;
+            }
+            .animate-bounce {
+                animation: bounce 1.4s infinite;
+            }
+            @keyframes bounce {
+                0%, 80%, 100% {
+                    transform: scale(0);
+                }
+                40% {
+                    transform: scale(1);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show home page by default
+            showPage('home');
+            
+            // TODO: Initialize Firebase connection and authentication
+            // TODO: Set up Firestore listeners for real-time forum updates
+            // TODO: Initialize AI service connection
+        });
+    </script>
+</body>
+</html>
