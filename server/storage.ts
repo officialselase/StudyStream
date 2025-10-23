@@ -8,7 +8,9 @@ import {
   type ForumReply,
   type InsertForumReply,
   type ForumFollow,
-  type InsertForumFollow 
+  type InsertForumFollow,
+  type UserSession,
+  type InsertUserSession
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -16,9 +18,21 @@ import { randomUUID } from "crypto";
 // you might need
 
 export interface IStorage {
+  // User methods
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
+  getUserByEmail(email: string): Promise<User | undefined>;
+  getUserByResetToken(token: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  updateUser(id: string, updates: Partial<User>): Promise<void>;
+  
+  // Session methods
+  createUserSession(session: InsertUserSession): Promise<UserSession>;
+  getUserSession(sessionId: string): Promise<UserSession | undefined>;
+  getUserSessionByToken(token: string): Promise<UserSession | undefined>;
+  getUserActiveSessions(userId: string): Promise<UserSession[]>;
+  updateUserSession(sessionId: string, updates: Partial<UserSession>): Promise<void>;
+  deactivateAllUserSessions(userId: string): Promise<void>;
   
   // Forum category methods
   getForumCategories(): Promise<ForumCategory[]>;
@@ -39,12 +53,14 @@ export interface IStorage {
 
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
+  private userSessions: Map<string, UserSession>;
   private forumCategories: Map<string, ForumCategory>;
   private forumPosts: Map<string, ForumPost>;
   private forumFollows: Map<string, ForumFollow>;
 
   constructor() {
     this.users = new Map();
+    this.userSessions = new Map();
     this.forumCategories = new Map();
     this.forumPosts = new Map();
     this.forumFollows = new Map();

@@ -1,164 +1,132 @@
-import type { Express } from "express";
+import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "http";
 import { z } from "zod";
 import { storage } from "./storage";
 import { insertUserSchema, insertForumPostSchema, insertForumReplySchema, insertForumFollowSchema } from "@shared/schema";
+import { 
+  validateUser, 
+  validateForumPost, 
+  validateForumReply, 
+  handleValidationErrors,
+  getSecurityStatus,
+  getSecurityConfig,
+  asyncErrorHandler 
+} from "./security/index.js";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize default forum categories
   await initializeForumCategories();
 
-  // User routes
-  app.post("/api/users", async (req, res) => {
-    try {
+  // Security status endpoints
+  app.get("/api/security/status", asyncErrorHandler(async (req: Request, res: Response) => {
+    const status = getSecurityStatus();
+    res.json(status);
+  }));
+
+  app.get("/api/security/config", asyncErrorHandler(async (req: Request, res: Response) => {
+    const config = getSecurityConfig();
+    res.json(config);
+  }));
+
+  // User routes with validation
+  app.post("/api/users", 
+    validateUser,
+    handleValidationErrors,
+    asyncErrorHandler(async (req: Request, res: Response) => {
       const userData = insertUserSchema.parse(req.body);
       const user = await storage.createUser(userData);
       res.json(user);
-    } catch (error) {
-      console.error("Error creating user:", error);
-      res.status(400).json({ error: "Invalid user data" });
-    }
-  });
+    })
+  );
 
-  app.get("/api/users/:id", async (req, res) => {
-    try {
-      const user = await storage.getUser(req.params.id);
-      if (!user) {
-        return res.status(404).json({ error: "User not found" });
-      }
-      res.json(user);
-    } catch (error) {
-      console.error("Error fetching user:", error);
-      res.status(500).json({ error: "Internal server error" });
+  app.get("/api/users/:id", asyncErrorHandler(async (req: Request, res: Response) => {
+    const user = await storage.getUser(req.params.id);
+    if (!user) {
+      return res.status(404).json({ error: "User not found" });
     }
-  });
+    res.json(user);
+  }));
 
   // Forum category routes
-  app.get("/api/forum-categories", async (req, res) => {
-    try {
-      const categories = await storage.getForumCategories();
-      res.json(categories);
-    } catch (error) {
-      console.error("Error fetching forum categories:", error);
-      res.status(500).json({ error: "Internal server error" });
-    }
-  });
+  app.get("/api/forum-categories", asyncErrorHandler(async (req: Request, res: Response) => {
+    const categories = await storage.getForumCategories();
+    res.json(categories);
+  }));
 
-  // Forum post routes
-  app.post("/api/forum-posts", async (req, res) => {
-    try {
+  // Forum post routes with validation
+  app.post("/api/forum-posts",
+    validateForumPost,
+    handleValidationErrors,
+    asyncErrorHandler(async (req: Request, res: Response) => {
       const postData = insertForumPostSchema.parse(req.body);
       const post = await storage.createForumPost(postData);
       res.json(post);
-    } catch (error) {
-      console.error("Error creating forum post:", error);
-      res.status(400).json({ error: "Invalid post data" });
-    }
-  });
+    })
+  );
 
-  app.get("/api/forum-posts/recent", async (req, res) => {
-    try {
-      const posts = await storage.getRecentForumPosts();
-      res.json(posts);
-    } catch (error) {
-      console.error("Error fetching recent posts:", error);
-      res.status(500).json({ error: "Internal server error" });
-    }
-  });
+  app.get("/api/forum-posts/recent", asyncErrorHandler(async (req: Request, res: Response) => {
+    const posts = await storage.getRecentForumPosts();
+    res.json(posts);
+  }));
 
-  app.get("/api/forum-posts/category/:categoryId", async (req, res) => {
-    try {
-      const posts = await storage.getForumPostsByCategory(req.params.categoryId);
-      res.json(posts);
-    } catch (error) {
-      console.error("Error fetching posts by category:", error);
-      res.status(500).json({ error: "Internal server error" });
-    }
-  });
+  app.get("/api/forum-posts/category/:categoryId", asyncErrorHandler(async (req: Request, res: Response) => {
+    const posts = await storage.getForumPostsByCategory(req.params.categoryId);
+    res.json(posts);
+  }));
 
   // Forum follow routes
-  app.post("/api/forum-follows", async (req, res) => {
-    try {
-      const { userId, categoryId } = req.body;
-      if (!userId || !categoryId) {
-        return res.status(400).json({ error: "User ID and category ID are required" });
-      }
-
-      const isAlreadyFollowing = await storage.isFollowingForum(userId, categoryId);
-      if (isAlreadyFollowing) {
-        return res.status(400).json({ error: "Already following this forum" });
-      }
-
-      const follow = await storage.followForum(userId, categoryId);
-      res.json(follow);
-    } catch (error) {
-      console.error("Error following forum:", error);
-      res.status(500).json({ error: "Internal server error" });
+  app.post("/api/forum-follows", asyncErrorHandler(async (req: Request, res: Response) => {
+    const { userId, categoryId } = req.body;
+    if (!userId || !categoryId) {
+      return res.status(400).json({ error: "User ID and category ID are required" });
     }
-  });
 
-  app.delete("/api/forum-follows/:userId/:categoryId", async (req, res) => {
-    try {
-      const { userId, categoryId } = req.params;
-      await storage.unfollowForum(userId, categoryId);
-      res.json({ success: true });
-    } catch (error) {
-      console.error("Error unfollowing forum:", error);
-      res.status(500).json({ error: "Internal server error" });
+    const isAlreadyFollowing = await storage.isFollowingForum(userId, categoryId);
+    if (isAlreadyFollowing) {
+      return res.status(400).json({ error: "Already following this forum" });
     }
-  });
 
-  app.get("/api/forum-follows/:userId/check/:categoryId", async (req, res) => {
-    try {
-      const { userId, categoryId } = req.params;
-      const isFollowing = await storage.isFollowingForum(userId, categoryId);
-      res.json({ isFollowing });
-    } catch (error) {
-      console.error("Error checking forum follow status:", error);
-      res.status(500).json({ error: "Internal server error" });
-    }
-  });
+    const follow = await storage.followForum(userId, categoryId);
+    res.json(follow);
+  }));
 
-  app.get("/api/forum-follows/:userId", async (req, res) => {
-    try {
-      const { userId } = req.params;
-      const followedForums = await storage.getUserFollowedForums(userId);
-      res.json(followedForums);
-    } catch (error) {
-      console.error("Error fetching followed forums:", error);
-      res.status(500).json({ error: "Internal server error" });
-    }
-  });
+  app.delete("/api/forum-follows/:userId/:categoryId", asyncErrorHandler(async (req: Request, res: Response) => {
+    const { userId, categoryId } = req.params;
+    await storage.unfollowForum(userId, categoryId);
+    res.json({ success: true });
+  }));
 
-  app.get("/api/forum-follows/:userId/posts", async (req, res) => {
-    try {
-      const { userId } = req.params;
-      const posts = await storage.getFollowedForumPosts(userId);
-      res.json(posts);
-    } catch (error) {
-      console.error("Error fetching followed forum posts:", error);
-      res.status(500).json({ error: "Internal server error" });
-    }
-  });
+  app.get("/api/forum-follows/:userId/check/:categoryId", asyncErrorHandler(async (req: Request, res: Response) => {
+    const { userId, categoryId } = req.params;
+    const isFollowing = await storage.isFollowingForum(userId, categoryId);
+    res.json({ isFollowing });
+  }));
+
+  app.get("/api/forum-follows/:userId", asyncErrorHandler(async (req: Request, res: Response) => {
+    const { userId } = req.params;
+    const followedForums = await storage.getUserFollowedForums(userId);
+    res.json(followedForums);
+  }));
+
+  app.get("/api/forum-follows/:userId/posts", asyncErrorHandler(async (req: Request, res: Response) => {
+    const { userId } = req.params;
+    const posts = await storage.getFollowedForumPosts(userId);
+    res.json(posts);
+  }));
 
   // AI Assistant route
-  app.post("/api/ai/chat", async (req, res) => {
-    try {
-      const { message } = req.body;
-      if (!message || typeof message !== 'string') {
-        return res.status(400).json({ error: "Message is required" });
-      }
-
-      // TODO: Integrate with actual AI service (e.g., Gemini API)
-      // For now, return a mock response
-      const response = generateAIResponse(message);
-      
-      res.json({ response });
-    } catch (error) {
-      console.error("Error processing AI chat:", error);
-      res.status(500).json({ error: "Internal server error" });
+  app.post("/api/ai/chat", asyncErrorHandler(async (req: Request, res: Response) => {
+    const { message } = req.body;
+    if (!message || typeof message !== 'string') {
+      return res.status(400).json({ error: "Message is required" });
     }
-  });
+
+    // TODO: Integrate with actual AI service (e.g., Gemini API)
+    // For now, return a mock response
+    const response = generateAIResponse(message);
+    
+    res.json({ response });
+  }));
 
   const httpServer = createServer(app);
   return httpServer;
