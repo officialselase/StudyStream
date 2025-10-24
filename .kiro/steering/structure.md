@@ -4,11 +4,13 @@
 
 ```
 ├── client/           # Frontend React application
-├── server/           # Backend Express API
-├── shared/           # Shared TypeScript schemas and types
+├── authentication/   # Django authentication app
+├── forums/           # Django forums app
+├── backend/          # Django project settings
+├── shared/           # Shared TypeScript types for frontend
 ├── attached_assets/  # Static assets and attachments
 ├── .kiro/           # Kiro IDE configuration and steering
-└── node_modules/    # Dependencies (shared across client/server)
+└── node_modules/    # Frontend dependencies
 ```
 
 ## Client Structure (`/client`)
@@ -22,15 +24,14 @@
   - `hooks/` - Custom React hooks
   - `lib/` - Utility functions and configurations
 
-## Server Structure (`/server`)
-- `index.ts` - Express server entry point with middleware setup
-- `routes.ts` - API route definitions and handlers
-- `db.ts` - Database connection and configuration
-- `storage.ts` - Database operations and business logic
-- `vite.ts` - Development server integration
+## Django Backend Structure
+- `authentication/` - Django app for user authentication and management
+- `forums/` - Django app for forum functionality
+- `backend/` - Django project settings and configuration
+- `manage.py` - Django management script
 
 ## Shared Structure (`/shared`)
-- `schema.ts` - Drizzle database schemas and Zod validation schemas
+- `schema.ts` - TypeScript types and Zod validation schemas for frontend
 
 ## Key Conventions
 
@@ -46,15 +47,15 @@
 - Type-only imports when appropriate: `import type { User } from '@shared/schema'`
 
 ### API Routes
-- RESTful conventions: `/api/resource` and `/api/resource/:id`
-- Grouped by feature: users, forum-posts, forum-categories, etc.
+- Django REST Framework conventions: `/api/resource/` and `/api/resource/:id/`
+- Grouped by Django apps: authentication, forums, etc.
 - Consistent error handling and response formats
 
 ### Database Schema
-- All tables use UUID primary keys with `gen_random_uuid()`
-- Consistent naming: snake_case for columns, camelCase for TypeScript
-- Foreign key relationships properly defined
-- Timestamps: `createdAt`, `updatedAt` where applicable
+- Django models with auto-incrementing primary keys
+- Consistent naming: snake_case for database fields
+- Foreign key relationships properly defined with Django ORM
+- Timestamps: `created_at`, `updated_at` where applicable
 
 ### Component Organization
 - UI components in `/components/ui/` (shadcn/ui pattern)

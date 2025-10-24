@@ -1,179 +1,154 @@
 import { useState, useEffect } from "react";
 import { Search, Users, Heart, HandHeart, Star, Brain, MapPin, MessageCircle, Plus, AlertTriangle, UserPlus, UserMinus } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { getCurrentUser } from "@/lib/firebase";
-import { apiRequest } from "@/lib/queryClient";
+import { useAuth, getCurrentUser } from "@/lib/auth";
 import type { ForumCategory, ForumPost, User } from "@shared/schema";
 
 const Forums = () => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [currentUser, setCurrentUser] = useState<any>(null);
   const [filter, setFilter] = useState<string>("all");
   const queryClient = useQueryClient();
-
-  useEffect(() => {
-    const user = getCurrentUser();
-    setCurrentUser(user);
-  }, []);
+  const { user: currentUser, isAuthenticated } = useAuth();
 
   // Query for forum categories
   const { data: categories, isLoading: categoriesLoading } = useQuery<ForumCategory[]>({
-    queryKey: ["/api/forum-categories"],
-    enabled: !!currentUser,
+    queryKey: ["/api/forum/categories/"],
+    queryFn: async () => {
+      const response = await fetch("/api/forum/categories/", {
+        credentials: "include",
+      });
+      if (!response.ok) throw new Error("Failed to fetch categories");
+      const data = await response.json();
+      return data.results || data;
+    },
   });
 
   // Query for recent posts
-  const { data: recentPosts, isLoading: postsLoading } = useQuery<(ForumPost & { author: User; categoryName: string })[]>({
-    queryKey: ["/api/forum-posts/recent"],
-    enabled: !!currentUser,
+  const { data: recentPosts, isLoading: postsLoading } = useQuery<ForumPost[]>({
+    queryKey: ["/api/forum/posts/"],
+    queryFn: async () => {
+      const response = await fetch("/api/forum/posts/", {
+        credentials: "include",
+      });
+      if (!response.ok) throw new Error("Failed to fetch posts");
+      const data = await response.json();
+      return data.results || data;
+    },
   });
 
-  // Query for user's followed forums
+  // Query for user's followed forums (only if authenticated)
   const { data: followedForums, isLoading: followedLoading } = useQuery<ForumCategory[]>({
-    queryKey: ["/api/forum-follows", currentUser?.uid],
-    enabled: !!currentUser,
+    queryKey: ["/api/forum/follows/", currentUser?.id],
+    queryFn: async () => {
+      // This endpoint might not exist yet, so we'll implement it differently
+      // For now, we'll track follows client-side or use a different approach
+      return [];
+    },
+    enabled: isAuthenticated,
   });
 
   // Query for posts from followed forums
-  const { data: followedPosts, isLoading: followedPostsLoading } = useQuery<(ForumPost & { author: User; categoryName: string })[]>({
-    queryKey: ["/api/forum-follows", currentUser?.uid, "posts"],
-    enabled: !!currentUser && filter === "following",
+  const { data: followedPosts, isLoading: followedPostsLoading } = useQuery<ForumPost[]>({
+    queryKey: ["/api/forum/posts/", "following", currentUser?.id],
+    queryFn: async () => {
+      // Get posts from followed categories
+      if (!followedForums || followedForums.length === 0) return [];
+      
+      const categoryIds = followedForums.map(f => f.id).join(',');
+      const response = await fetch(`/api/forum/posts/?category=${categoryIds}`, {
+        credentials: "include",
+      });
+      if (!response.ok) throw new Error("Failed to fetch followed posts");
+      const data = await response.json();
+      return data.results || data;
+    },
+    enabled: isAuthenticated && filter === "following" && !!followedForums,
   });
 
   // Follow forum mutation
   const followForumMutation = useMutation({
-    mutationFn: async ({ categoryId }: { categoryId: string }) => {
-      return apiRequest("/api/forum-follows", "POST", {
-        userId: currentUser?.uid,
-        categoryId
+    mutationFn: async ({ categoryId }: { categoryId: number }) => {
+      const response = await fetch(`/api/forum/categories/${categoryId}/follow/`, {
+        method: "POST",
+        credentials: "include",
       });
+      if (!response.ok) throw new Error("Failed to follow forum");
+      return response.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/forum-follows", currentUser?.uid] });
+      queryClient.invalidateQueries({ queryKey: ["/api/forum/follows/", currentUser?.id] });
+      queryClient.invalidateQueries({ queryKey: ["/api/forum/categories/"] });
     }
   });
 
-  // Unfollow forum mutation
+  // Unfollow forum mutation (same endpoint, toggles follow status)
   const unfollowForumMutation = useMutation({
-    mutationFn: async ({ categoryId }: { categoryId: string }) => {
-      return apiRequest(`/api/forum-follows/${currentUser?.uid}/${categoryId}`, "DELETE");
+    mutationFn: async ({ categoryId }: { categoryId: number }) => {
+      const response = await fetch(`/api/forum/categories/${categoryId}/follow/`, {
+        method: "POST",
+        credentials: "include",
+      });
+      if (!response.ok) throw new Error("Failed to unfollow forum");
+      return response.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/forum-follows", currentUser?.uid] });
+      queryClient.invalidateQueries({ queryKey: ["/api/forum/follows/", currentUser?.id] });
+      queryClient.invalidateQueries({ queryKey: ["/api/forum/categories/"] });
     }
   });
 
   // Check if user follows a specific forum
-  const isFollowingForum = (categoryId: string) => {
+  const isFollowingForum = (categoryId: number) => {
     return followedForums?.some(forum => forum.id === categoryId) || false;
   };
 
   // Handle follow/unfollow
-  const handleFollowToggle = (categoryId: string) => {
-    if (!currentUser) return;
+  const handleFollowToggle = (categoryId: number) => {
+    if (!isAuthenticated) return;
     
-    if (isFollowingForum(categoryId)) {
-      unfollowForumMutation.mutate({ categoryId });
-    } else {
-      followForumMutation.mutate({ categoryId });
-    }
+    // Django endpoint toggles follow status, so we use the same mutation
+    followForumMutation.mutate({ categoryId });
   };
 
-  const forumCategories = [
-    {
-      id: "general",
-      name: "General Cancer Support",
-      description: "General discussions about cancer journey, experiences, and mutual support.",
-      icon: Users,
-      color: "primary",
-      posts: 1234,
-      members: 456,
-      lastPost: "2 hours ago",
-    },
-    {
-      id: "breast-cancer",
-      name: "Breast Cancer Forum",
-      description: "Support and information specifically for breast cancer patients and survivors.",
-      icon: Heart,
-      color: "pink",
-      posts: 892,
-      members: 234,
-      lastPost: "4 hours ago",
-    },
-    {
-      id: "caregivers",
-      name: "Caregivers' Corner",
-      description: "A dedicated space for caregivers to share experiences, advice, and support.",
-      icon: HandHeart,
-      color: "green",
-      posts: 567,
-      members: 189,
-      lastPost: "1 hour ago",
-    },
-    {
-      id: "survivors",
-      name: "Survivor Stories",
-      description: "Inspiring testimonials and stories of hope from cancer survivors.",
-      icon: Star,
-      color: "yellow",
-      posts: 324,
-      members: 156,
-      lastPost: "6 hours ago",
-    },
-    {
-      id: "mental-health",
-      name: "Mental Health Support",
-      description: "Discussions on coping mechanisms, anxiety, depression, and emotional wellness.",
-      icon: Brain,
-      color: "purple",
-      posts: 445,
-      members: 203,
-      lastPost: "3 hours ago",
-    },
-    {
-      id: "ghana",
-      name: "Ghana-Specific Support",
-      description: "Local resources, healthcare navigation, and Ghana-specific cancer experiences.",
-      icon: MapPin,
-      color: "orange",
-      posts: 278,
-      members: 98,
-      lastPost: "5 hours ago",
-    },
-  ];
+  // Map category names to icons and colors
+  const getCategoryIcon = (name: string) => {
+    const iconMap: { [key: string]: any } = {
+      "General Cancer Support": Users,
+      "Breast Cancer Forum": Heart,
+      "Caregivers' Corner": HandHeart,
+      "Survivor Stories": Star,
+      "Mental Health Support": Brain,
+      "Ghana-Specific Support": MapPin,
+    };
+    return iconMap[name] || Users;
+  };
 
-  const mockRecentPosts = [
-    {
-      id: "1",
-      title: "Just finished my first chemo session - what to expect next?",
-      content: "Hi everyone, I just completed my first chemotherapy session yesterday and I'm feeling anxious about what comes next. The nurses were wonderful but I'd love to hear from others who have been through this...",
-      authorName: "user_def456",
-      categoryName: "General Cancer Support",
-      repliesCount: 12,
-      likesCount: 8,
-      createdAt: "2 hours ago",
-    },
-    {
-      id: "2",
-      title: "Celebrating 2 years cancer-free today! 🎉",
-      content: "I wanted to share this milestone with our wonderful community. Two years ago, I received my breast cancer diagnosis and felt so lost. This forum has been such a source of strength...",
-      authorName: "survivor_hope",
-      categoryName: "Survivor Stories",
-      repliesCount: 28,
-      likesCount: 45,
-      createdAt: "4 hours ago",
-    },
-    {
-      id: "3",
-      title: "Looking for recommendations for oncologists in Kumasi",
-      content: "My father was recently diagnosed and we're looking for experienced oncologists in the Kumasi area. Has anyone had good experiences with doctors there? Any recommendations would be greatly appreciated...",
-      authorName: "caring_son",
-      categoryName: "Ghana-Specific Support",
-      repliesCount: 6,
-      likesCount: 3,
-      createdAt: "1 day ago",
-    },
-  ];
+  const getCategoryColor = (name: string) => {
+    const colorMap: { [key: string]: string } = {
+      "General Cancer Support": "primary",
+      "Breast Cancer Forum": "pink",
+      "Caregivers' Corner": "green",
+      "Survivor Stories": "yellow",
+      "Mental Health Support": "purple",
+      "Ghana-Specific Support": "orange",
+    };
+    return colorMap[name] || "primary";
+  };
+
+  // Use categories from API or fallback to empty array
+  const forumCategories = categories || [];
+
+  // Format date helper
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    const now = new Date();
+    const diffInHours = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60));
+    
+    if (diffInHours < 1) return "Just now";
+    if (diffInHours < 24) return `${diffInHours} hours ago`;
+    if (diffInHours < 48) return "1 day ago";
+    return `${Math.floor(diffInHours / 24)} days ago`;
+  };
 
   const getColorClasses = (color: string) => {
     const colors = {
@@ -201,7 +176,10 @@ const Forums = () => {
           {currentUser && (
             <div className="bg-white rounded-xl p-4 shadow-lg border border-slate-200">
               <div className="text-sm text-slate-500 mb-1">Logged in as:</div>
-              <div className="font-semibold text-slate-800">{currentUser.uid}</div>
+              <div className="font-semibold text-slate-800">{currentUser.display_name || currentUser.username}</div>
+              {currentUser.is_anonymous && (
+                <div className="text-xs text-slate-400">Anonymous User</div>
+              )}
             </div>
           )}
         </div>
@@ -235,59 +213,73 @@ const Forums = () => {
 
       {/* Forum Categories */}
       <div className="grid lg:grid-cols-2 gap-8 mb-12">
-        {forumCategories.map((category) => {
-          const IconComponent = category.icon;
-          const isFollowing = isFollowingForum(category.id);
-          
-          return (
-            <div key={category.id} className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-200">
-              <div className="flex items-center mb-6">
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center mr-4 ${getColorClasses(category.color)}`}>
-                  <IconComponent className="w-6 h-6" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-xl font-bold text-slate-800">{category.name}</h3>
-                  <p className="text-sm text-slate-500">{category.posts} posts • {category.members} members</p>
-                </div>
-                {currentUser && (
-                  <button
-                    onClick={() => handleFollowToggle(category.id)}
-                    disabled={followForumMutation.isPending || unfollowForumMutation.isPending}
-                    className={`p-2 rounded-xl transition-colors duration-200 ${
-                      isFollowing
-                        ? 'bg-green-100 text-green-600 hover:bg-green-200'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                    }`}
-                    title={isFollowing ? 'Unfollow forum' : 'Follow forum'}
-                  >
-                    {isFollowing ? <UserMinus className="w-5 h-5" /> : <UserPlus className="w-5 h-5" />}
-                  </button>
-                )}
-              </div>
-              <p className="text-slate-600 mb-4">{category.description}</p>
-              <div className="flex items-center justify-between">
-                <button className={`font-semibold hover:opacity-80 transition-opacity duration-200 flex items-center ${
-                  category.color === 'primary' ? 'text-primary-600' :
-                  category.color === 'pink' ? 'text-pink-600' :
-                  category.color === 'green' ? 'text-green-600' :
-                  category.color === 'yellow' ? 'text-yellow-600' :
-                  category.color === 'purple' ? 'text-purple-600' :
-                  'text-orange-600'
-                }`}>
-                  View Forum
-                </button>
-                <div className="flex items-center gap-3">
-                  {isFollowing && (
-                    <span className="text-xs text-green-600 font-semibold bg-green-100 px-2 py-1 rounded-lg">
-                      Following
-                    </span>
+        {categoriesLoading ? (
+          <div className="col-span-2 text-center py-12">
+            <div className="text-slate-500">Loading forum categories...</div>
+          </div>
+        ) : forumCategories.length === 0 ? (
+          <div className="col-span-2 text-center py-12">
+            <Users className="w-12 h-12 text-slate-300 mx-auto mb-4" />
+            <p className="text-slate-500">No forum categories available.</p>
+          </div>
+        ) : (
+          forumCategories.map((category) => {
+            const IconComponent = getCategoryIcon(category.name);
+            const categoryColor = getCategoryColor(category.name);
+            const isFollowing = isFollowingForum(category.id);
+            
+            return (
+              <div key={category.id} className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-200">
+                <div className="flex items-center mb-6">
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mr-4 ${getColorClasses(categoryColor)}`}>
+                    <IconComponent className="w-6 h-6" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-xl font-bold text-slate-800">{category.name}</h3>
+                    <p className="text-sm text-slate-500">0 posts</p>
+                  </div>
+                  {isAuthenticated && (
+                    <button
+                      onClick={() => handleFollowToggle(category.id)}
+                      disabled={followForumMutation.isPending}
+                      className={`p-2 rounded-xl transition-colors duration-200 ${
+                        isFollowing
+                          ? 'bg-green-100 text-green-600 hover:bg-green-200'
+                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      }`}
+                      title={isFollowing ? 'Unfollow forum' : 'Follow forum'}
+                    >
+                      {isFollowing ? <UserMinus className="w-5 h-5" /> : <UserPlus className="w-5 h-5" />}
+                    </button>
                   )}
-                  <span className="text-xs text-slate-400">Last post: {category.lastPost}</span>
+                </div>
+                <p className="text-slate-600 mb-4">{category.description}</p>
+                <div className="flex items-center justify-between">
+                  <button className={`font-semibold hover:opacity-80 transition-opacity duration-200 flex items-center ${
+                    categoryColor === 'primary' ? 'text-primary-600' :
+                    categoryColor === 'pink' ? 'text-pink-600' :
+                    categoryColor === 'green' ? 'text-green-600' :
+                    categoryColor === 'yellow' ? 'text-yellow-600' :
+                    categoryColor === 'purple' ? 'text-purple-600' :
+                    'text-orange-600'
+                  }`}>
+                    View Forum
+                  </button>
+                  <div className="flex items-center gap-3">
+                    {isFollowing && (
+                      <span className="text-xs text-green-600 font-semibold bg-green-100 px-2 py-1 rounded-lg">
+                        Following
+                      </span>
+                    )}
+                    <span className="text-xs text-slate-400">
+                      Created: {formatDate(category.created_at)}
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })
+        )}
       </div>
 
       {/* Recent Posts */}
@@ -313,12 +305,23 @@ const Forums = () => {
           
           {/* Show appropriate posts based on filter */}
           {(() => {
-            let postsToShow: (ForumPost & { author: User; categoryName: string })[] | any[] = [];
+            let postsToShow: ForumPost[] = [];
+            let isLoadingPosts = false;
             
             if (filter === "following") {
-              if (followedPosts && followedPosts.length > 0) {
-                postsToShow = followedPosts;
-              } else if (!followedPostsLoading && followedForums && followedForums.length === 0) {
+              postsToShow = followedPosts || [];
+              isLoadingPosts = followedPostsLoading;
+              
+              if (!isLoadingPosts && !isAuthenticated) {
+                return (
+                  <div className="text-center py-12">
+                    <Users className="w-12 h-12 text-slate-300 mx-auto mb-4" />
+                    <p className="text-slate-500 mb-2">Please log in to see posts from followed forums.</p>
+                  </div>
+                );
+              }
+              
+              if (!isLoadingPosts && followedForums && followedForums.length === 0) {
                 return (
                   <div className="text-center py-12">
                     <Users className="w-12 h-12 text-slate-300 mx-auto mb-4" />
@@ -326,7 +329,9 @@ const Forums = () => {
                     <p className="text-sm text-slate-400">Follow some forums above to see their latest posts here!</p>
                   </div>
                 );
-              } else if (!followedPostsLoading) {
+              }
+              
+              if (!isLoadingPosts && postsToShow.length === 0) {
                 return (
                   <div className="text-center py-12">
                     <MessageCircle className="w-12 h-12 text-slate-300 mx-auto mb-4" />
@@ -335,28 +340,51 @@ const Forums = () => {
                 );
               }
             } else {
-              postsToShow = mockRecentPosts; // Use real posts when available: recentPosts || []
+              postsToShow = recentPosts || [];
+              isLoadingPosts = postsLoading;
             }
             
-            return postsToShow.map((post: any) => (
+            if (isLoadingPosts) {
+              return (
+                <div className="text-center py-12">
+                  <div className="text-slate-500">Loading posts...</div>
+                </div>
+              );
+            }
+            
+            if (postsToShow.length === 0) {
+              return (
+                <div className="text-center py-12">
+                  <MessageCircle className="w-12 h-12 text-slate-300 mx-auto mb-4" />
+                  <p className="text-slate-500">No posts available.</p>
+                </div>
+              );
+            }
+            
+            return postsToShow.map((post: ForumPost) => (
               <div key={post.id} className="border-b border-slate-200 pb-6 last:border-b-0 last:pb-0">
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="text-lg font-semibold text-slate-800 hover:text-primary-600 cursor-pointer">
                     {post.title}
                   </h3>
-                  <span className="text-sm text-slate-500 whitespace-nowrap ml-4">{post.createdAt}</span>
+                  <span className="text-sm text-slate-500 whitespace-nowrap ml-4">
+                    {formatDate(post.created_at)}
+                  </span>
                 </div>
-                <p className="text-slate-600 mb-3">{post.content}</p>
+                <p className="text-slate-600 mb-3 line-clamp-3">{post.content}</p>
                 <div className="flex items-center justify-between text-sm text-slate-500">
-                  <span>Posted by: <strong>{post.authorName || post.author?.displayName}</strong> in <strong>{post.categoryName}</strong></span>
+                  <span>
+                    Posted by: <strong>{post.author?.display_name || post.author?.username || 'Anonymous'}</strong>
+                    {post.category && <span> in <strong>{post.category.name}</strong></span>}
+                  </span>
                   <div className="flex items-center space-x-4">
                     <span className="flex items-center">
                       <MessageCircle className="w-4 h-4 mr-1" />
-                      {post.repliesCount} replies
+                      {post.replies_count || 0} replies
                     </span>
                     <span className="flex items-center">
                       <Heart className="w-4 h-4 mr-1" />
-                      {post.likesCount} likes
+                      {post.likes_count || 0} likes
                     </span>
                   </div>
                 </div>

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { User, MessageCircle, Heart, Bot } from "lucide-react";
-import { getCurrentUser } from "@/lib/firebase";
+import { getCurrentUser } from "@/lib/auth";
 
 const Profile = () => {
   const [currentUser, setCurrentUser] = useState<any>(null);

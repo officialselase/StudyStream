@@ -1,0 +1,341 @@
+INFO 2025-10-23 15:22:02,812 autoreload 39900 30272 Watching for file changes with StatReloader
+WARNING 2025-10-23 15:22:08,279 log 39900 16320 Not Found: /
+WARNING 2025-10-23 15:22:08,281 basehttp 39900 16320 "GET / HTTP/1.1" 404 2636
+WARNING 2025-10-23 15:22:08,794 log 39900 16320 Not Found: /favicon.ico
+WARNING 2025-10-23 15:22:08,796 basehttp 39900 16320 "GET /favicon.ico HTTP/1.1" 404 2687
+INFO 2025-10-23 15:22:21,116 basehttp 39900 16320 "GET /admin HTTP/1.1" 301 0
+INFO 2025-10-23 15:22:21,200 basehttp 39900 17752 "GET /admin/ HTTP/1.1" 302 0
+INFO 2025-10-23 15:22:21,401 basehttp 39900 17752 "GET /admin/login/?next=/admin/ HTTP/1.1" 200 4170
+INFO 2025-10-23 15:22:21,737 basehttp 39900 37692 "GET /static/admin/js/theme.js HTTP/1.1" 200 1653
+INFO 2025-10-23 15:22:21,745 basehttp 39900 33856 "GET /static/admin/css/dark_mode.css HTTP/1.1" 200 2808
+INFO 2025-10-23 15:22:21,746 basehttp 39900 17752 "GET /static/admin/css/base.css HTTP/1.1" 200 22120
+INFO 2025-10-23 15:22:21,746 basehttp 39900 37692 "GET /static/admin/css/nav_sidebar.css HTTP/1.1" 200 2810
+INFO 2025-10-23 15:22:21,753 basehttp 39900 37692 "GET /static/admin/css/login.css HTTP/1.1" 200 951
+INFO 2025-10-23 15:22:21,756 basehttp 39900 17752 "GET /static/admin/css/responsive.css HTTP/1.1" 200 16565
+INFO 2025-10-23 15:22:21,756 basehttp 39900 33856 "GET /static/admin/js/nav_sidebar.js HTTP/1.1" 200 3063
+INFO 2025-10-23 15:23:11,155 basehttp 39900 33856 "POST /admin/login/?next=/admin/ HTTP/1.1" 302 0
+INFO 2025-10-23 15:23:11,217 basehttp 39900 33856 "GET /admin/ HTTP/1.1" 200 11280
+INFO 2025-10-23 15:23:11,280 basehttp 39900 33856 "GET /static/admin/css/dashboard.css HTTP/1.1" 200 441
+INFO 2025-10-23 15:23:11,299 basehttp 39900 37692 "GET /static/admin/img/icon-changelink.svg HTTP/1.1" 200 380
+INFO 2025-10-23 15:23:11,300 basehttp 39900 17752 "GET /static/admin/img/icon-addlink.svg HTTP/1.1" 200 331
+INFO 2025-10-23 15:23:11,301 basehttp 39900 33856 "GET /static/admin/img/icon-viewlink.svg HTTP/1.1" 200 581
+INFO 2025-10-23 15:23:21,704 basehttp 39900 21808 "GET /api/health/ HTTP/1.1" 200 56
+INFO 2025-10-23 15:23:35,188 basehttp 39900 21808 "GET /api/forum/categories/ HTTP/1.1" 200 52
+ERROR 2025-10-23 15:26:15,676 log 39900 44812 Internal Server Error: /api/forum/categories/
+Traceback (most recent call last):
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\viewsets.py", line 125, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\serializers.py", line 768, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\serializers.py", line 253, in data
+    self._data = self.to_representation(self.instance)
+                 ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\serializers.py", line 687, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\serializers.py", line 522, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\fields.py", line 1838, in to_representation
+    return method(value)
+  File "C:\Users\RANSFORD\OneDrive\Desktop\projects-sels\StudyStream\forums\serializers.py", line 15, in get_post_count
+    return obj.posts.filter(is_deleted=False).count()
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\query.py", line 1493, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\query.py", line 1511, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\query.py", line 1518, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\sql\query.py", line 1646, in add_q
+    clause, _ = self._add_q(q_object, can_reuse)
+                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\sql\query.py", line 1678, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ~~~~~~~~~~~~~~~~~^
+        child,
+        ^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\sql\query.py", line 1526, in build_filter
+    lookups, parts, reffed_expression = self.solve_lookup_type(arg, summarize)
+                                        ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\sql\query.py", line 1333, in solve_lookup_type
+    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
+                                ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\sql\query.py", line 1806, in names_to_path
+    raise FieldError(
+    ...<2 lines>...
+    )
+django.core.exceptions.FieldError: Cannot resolve keyword 'is_deleted' into field. Choices are: author, author_id, category, category_id, content, content_warnings, created_at, edit_history, encrypted_content, id, is_anonymous, is_approved, is_locked, is_pinned, is_reported, is_sensitive, last_edited_at, last_edited_by, last_edited_by_id, likes, likes_count, moderated_at, moderated_by, moderated_by_id, moderation_notes, parent_post, parent_post_id, replies, replies_count, reports, title, updated_at, views_count
+ERROR 2025-10-23 15:26:15,706 basehttp 39900 44812 "GET /api/forum/categories/ HTTP/1.1" 500 178035
+INFO 2025-10-23 15:26:15,711 basehttp 39900 44812 - Broken pipe from ('127.0.0.1', 54507)
+INFO 2025-10-23 15:26:46,181 autoreload 39900 30272 C:\Users\RANSFORD\OneDrive\Desktop\projects-sels\StudyStream\forums\serializers.py changed, reloading.
+INFO 2025-10-23 15:26:47,931 autoreload 30608 43864 Watching for file changes with StatReloader
+INFO 2025-10-23 15:26:53,400 autoreload 30608 43864 C:\Users\RANSFORD\OneDrive\Desktop\projects-sels\StudyStream\forums\serializers.py changed, reloading.
+INFO 2025-10-23 15:26:54,546 autoreload 38716 32832 Watching for file changes with StatReloader
+INFO 2025-10-23 15:26:59,901 autoreload 38716 32832 C:\Users\RANSFORD\OneDrive\Desktop\projects-sels\StudyStream\forums\serializers.py changed, reloading.
+INFO 2025-10-23 15:27:01,206 autoreload 43428 38084 Watching for file changes with StatReloader
+INFO 2025-10-23 15:27:07,332 autoreload 43428 38084 C:\Users\RANSFORD\OneDrive\Desktop\projects-sels\StudyStream\forums\views.py changed, reloading.
+INFO 2025-10-23 15:27:09,196 autoreload 38684 30820 Watching for file changes with StatReloader
+INFO 2025-10-23 15:27:12,441 autoreload 38684 30820 C:\Users\RANSFORD\OneDrive\Desktop\projects-sels\StudyStream\forums\views.py changed, reloading.
+INFO 2025-10-23 15:27:14,430 autoreload 44020 26088 Watching for file changes with StatReloader
+INFO 2025-10-23 15:27:19,070 autoreload 44020 26088 C:\Users\RANSFORD\OneDrive\Desktop\projects-sels\StudyStream\forums\views.py changed, reloading.
+INFO 2025-10-23 15:27:21,318 autoreload 40196 27828 Watching for file changes with StatReloader
+INFO 2025-10-23 15:27:24,586 basehttp 40196 39440 "GET /api/forum/categories/ HTTP/1.1" 200 1585
+INFO 2025-10-23 15:29:40,365 basehttp 40196 40248 "GET /admin/ HTTP/1.1" 302 0
+INFO 2025-10-23 15:29:40,416 basehttp 40196 40248 "GET /admin/login/?next=/admin/ HTTP/1.1" 200 4170
+ERROR 2025-10-23 15:38:22,235 log 11960 44296 Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\deprecation.py", line 119, in __call__
+    response = self.process_request(request)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\http\request.py", line 202, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+ERROR 2025-10-23 15:38:22,259 log 11960 44296 Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\deprecation.py", line 119, in __call__
+    response = self.process_request(request)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\http\request.py", line 202, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+ERROR 2025-10-23 16:07:21,018 log 21872 23120 Internal Server Error: /api/auth/register/
+Traceback (most recent call last):
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "C:\Users\RANSFORD\OneDrive\Desktop\projects-sels\StudyStream\authentication\views.py", line 326, in post
+    return register_user(request)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\views.py", line 492, in dispatch
+    request = self.initialize_request(request, *args, **kwargs)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\views.py", line 391, in initialize_request
+    return Request(
+        request,
+    ...<3 lines>...
+        parser_context=parser_context
+    )
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\request.py", line 154, in __init__
+    assert isinstance(request, HttpRequest), (
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: The `request` argument must be an instance of `django.http.HttpRequest`, not `rest_framework.request.Request`.
+WARNING 2025-10-23 16:08:35,514 log 38708 33836 Bad Request: /api/auth/register/
+WARNING 2025-10-23 16:08:51,066 log 30096 29124 Bad Request: /api/auth/register/
+WARNING 2025-10-23 16:09:53,520 log 42972 31060 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:09:54,310 log 42972 31060 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:09:55,102 log 42972 31060 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:09:55,843 log 42972 31060 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:09:56,576 log 42972 31060 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:09:56,579 log 42972 31060 Locked: /api/auth/login/
+WARNING 2025-10-23 16:10:12,879 log 42972 31060 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:10:14,461 log 42972 31060 Bad Request: /api/auth/login/
+WARNING 2025-10-23 16:10:15,134 log 42972 31060 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:12:34,988 log 37504 34636 Forbidden: /api/auth/users/me/
+WARNING 2025-10-23 16:15:15,799 log 44348 16564 Bad Request: /api/auth/register/
+WARNING 2025-10-23 16:15:16,238 log 44348 16564 Bad Request: /api/auth/register/
+WARNING 2025-10-23 16:15:50,500 log 34344 4436 Forbidden: /api/auth/users/me/
+WARNING 2025-10-23 16:16:33,909 log 41372 45036 Bad Request: /api/auth/register/
+WARNING 2025-10-23 16:16:33,913 log 41372 45036 Bad Request: /api/auth/register/
+WARNING 2025-10-23 16:16:34,637 log 41372 45036 Bad Request: /api/auth/register/
+WARNING 2025-10-23 16:16:36,850 log 41372 45036 Bad Request: /api/auth/register/
+WARNING 2025-10-23 16:16:39,952 log 41372 45036 Forbidden: /api/auth/users/me/
+WARNING 2025-10-23 16:16:41,393 log 41372 45036 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:16:41,880 log 41372 45036 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:16:42,369 log 41372 45036 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:16:42,847 log 41372 45036 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:16:43,300 log 41372 45036 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:16:43,302 log 41372 45036 Locked: /api/auth/login/
+WARNING 2025-10-23 16:16:44,241 log 41372 45036 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:16:44,715 log 41372 45036 Bad Request: /api/auth/login/
+WARNING 2025-10-23 16:16:45,179 log 41372 45036 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:16:49,232 log 41372 45036 Forbidden: /api/auth/users/me/
+WARNING 2025-10-23 16:22:02,899 log 15304 38472 Bad Request: /api/auth/register/
+WARNING 2025-10-23 16:22:02,902 log 15304 38472 Bad Request: /api/auth/register/
+WARNING 2025-10-23 16:22:03,584 log 15304 38472 Bad Request: /api/auth/register/
+WARNING 2025-10-23 16:22:05,179 log 15304 38472 Bad Request: /api/auth/register/
+WARNING 2025-10-23 16:22:08,097 log 15304 38472 Forbidden: /api/auth/users/me/
+WARNING 2025-10-23 16:22:09,328 log 15304 38472 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:22:09,724 log 15304 38472 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:22:10,122 log 15304 38472 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:22:10,509 log 15304 38472 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:22:10,905 log 15304 38472 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:22:10,908 log 15304 38472 Locked: /api/auth/login/
+WARNING 2025-10-23 16:22:11,670 log 15304 38472 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:22:12,067 log 15304 38472 Bad Request: /api/auth/login/
+WARNING 2025-10-23 16:22:12,461 log 15304 38472 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:22:15,293 log 15304 38472 Forbidden: /api/auth/users/me/
+ERROR 2025-10-23 16:22:50,113 log 7996 33944 Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\deprecation.py", line 119, in __call__
+    response = self.process_request(request)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\http\request.py", line 202, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+ERROR 2025-10-23 16:22:50,127 log 7996 33944 Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\deprecation.py", line 119, in __call__
+    response = self.process_request(request)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\http\request.py", line 202, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+WARNING 2025-10-23 16:25:53,808 log 24788 29008 Bad Request: /api/auth/register/
+WARNING 2025-10-23 16:25:53,812 log 24788 29008 Bad Request: /api/auth/register/
+WARNING 2025-10-23 16:25:54,521 log 24788 29008 Bad Request: /api/auth/register/
+WARNING 2025-10-23 16:25:55,993 log 24788 29008 Bad Request: /api/auth/register/
+WARNING 2025-10-23 16:25:58,388 log 24788 29008 Forbidden: /api/auth/users/me/
+WARNING 2025-10-23 16:25:59,537 log 24788 29008 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:25:59,929 log 24788 29008 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:26:00,329 log 24788 29008 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:26:00,775 log 24788 29008 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:26:01,199 log 24788 29008 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:26:01,201 log 24788 29008 Locked: /api/auth/login/
+WARNING 2025-10-23 16:26:01,995 log 24788 29008 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:26:02,414 log 24788 29008 Bad Request: /api/auth/login/
+WARNING 2025-10-23 16:26:02,831 log 24788 29008 Unauthorized: /api/auth/login/
+WARNING 2025-10-23 16:26:05,759 log 24788 29008 Forbidden: /api/auth/users/me/
+WARNING 2025-10-23 16:35:47,551 log 14992 20144 Not Found: /
+WARNING 2025-10-23 16:35:47,553 basehttp 14992 20144 "GET / HTTP/1.1" 404 2636
+INFO 2025-10-23 16:35:53,974 basehttp 14992 20144 "GET /admin HTTP/1.1" 301 0
+INFO 2025-10-23 16:35:55,007 basehttp 14992 25328 "GET /admin/ HTTP/1.1" 302 0
+INFO 2025-10-23 16:35:55,152 basehttp 14992 25328 "GET /admin/login/?next=/admin/ HTTP/1.1" 200 4170
+INFO 2025-10-23 16:36:08,993 basehttp 14992 25328 "POST /admin/login/?next=/admin/ HTTP/1.1" 302 0
+INFO 2025-10-23 16:36:09,034 basehttp 14992 25328 "GET /admin/ HTTP/1.1" 200 11280
+WARNING 2025-10-23 16:38:43,615 log 14992 12188 Not Found: /api/auth/me/
+WARNING 2025-10-23 16:38:43,615 basehttp 14992 12188 "GET /api/auth/me/ HTTP/1.1" 404 7449
+WARNING 2025-10-23 16:39:04,238 log 14992 12188 Forbidden: /api/auth/users/me/
+WARNING 2025-10-23 16:39:04,238 basehttp 14992 12188 "GET /api/auth/users/me/ HTTP/1.1" 403 58
+WARNING 2025-10-23 16:39:14,740 log 14992 12188 Bad Request: /api/auth/register/
+WARNING 2025-10-23 16:39:14,741 basehttp 14992 12188 "POST /api/auth/register/ HTTP/1.1" 400 279
+INFO 2025-10-23 16:39:26,949 basehttp 14992 12188 "POST /api/auth/register/ HTTP/1.1" 201 395
+INFO 2025-10-23 16:40:10,812 basehttp 14992 12188 "POST /api/auth/login/ HTTP/1.1" 200 388
+INFO 2025-10-23 16:40:27,634 basehttp 14992 12188 "GET /api/auth/users/me/ HTTP/1.1" 200 335
+WARNING 2025-10-23 16:40:49,287 log 14992 12188 Not Found: /api/forums/categories/
+WARNING 2025-10-23 16:40:49,288 basehttp 14992 12188 "GET /api/forums/categories/ HTTP/1.1" 404 2720
+INFO 2025-10-23 16:40:58,807 basehttp 14992 12188 "GET /api/forum/categories/ HTTP/1.1" 200 2429
+INFO 2025-10-23 16:41:32,351 basehttp 14992 12188 "GET /api/forum/posts/ HTTP/1.1" 200 3532
+WARNING 2025-10-23 16:43:15,922 log 14992 40752 Forbidden: /api/forum/categories/b36d38d1-7240-477a-8f25-4eec5c85b26a/follow/
+WARNING 2025-10-23 16:43:15,922 basehttp 14992 40752 "POST /api/forum/categories/b36d38d1-7240-477a-8f25-4eec5c85b26a/follow/ HTTP/1.1" 403 45
+WARNING 2025-10-23 16:44:07,467 log 14992 40752 Forbidden: /api/forum/posts/
+WARNING 2025-10-23 16:44:07,467 basehttp 14992 40752 "POST /api/forum/posts/ HTTP/1.1" 403 45
+ERROR 2025-10-23 16:45:09,152 log 13352 37392 Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\deprecation.py", line 119, in __call__
+    response = self.process_request(request)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\http\request.py", line 202, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+ERROR 2025-10-23 16:45:09,167 log 13352 37392 Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\deprecation.py", line 119, in __call__
+    response = self.process_request(request)
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "C:\Users\RANSFORD\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\http\request.py", line 202, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+INFO 2025-10-23 16:55:11,693 basehttp 14992 11928 "GET /api/forum/categories/ HTTP/1.1" 200 2642
+WARNING 2025-10-23 16:57:31,345 log 14992 33832 Forbidden: /api/auth/users/me/
+WARNING 2025-10-23 16:57:31,346 basehttp 14992 33832 "GET /api/auth/users/me/ HTTP/1.1" 403 58
+INFO 2025-10-23 16:57:54,698 basehttp 14992 17716 "GET /api/forum/posts/ HTTP/1.1" 200 4409
+INFO 2025-10-23 16:59:33,935 basehttp 14992 41128 "POST /api/auth/register/ HTTP/1.1" 201 421
+WARNING 2025-10-23 16:59:33,962 log 14992 41416 Forbidden: /api/auth/users/me/
+WARNING 2025-10-23 16:59:33,963 basehttp 14992 41416 "GET /api/auth/users/me/ HTTP/1.1" 403 58
+INFO 2025-10-23 17:00:55,694 basehttp 14992 40384 "POST /api/auth/register/ HTTP/1.1" 201 421
+INFO 2025-10-23 17:00:56,194 basehttp 14992 33768 "POST /api/auth/login/ HTTP/1.1" 200 414
+WARNING 2025-10-23 17:00:56,216 log 14992 23312 Forbidden: /api/auth/users/me/
+WARNING 2025-10-23 17:00:56,217 basehttp 14992 23312 "GET /api/auth/users/me/ HTTP/1.1" 403 58
+INFO 2025-10-23 17:01:14,944 basehttp 14992 7920 "POST /api/auth/register/ HTTP/1.1" 201 421
+INFO 2025-10-23 17:01:15,418 basehttp 14992 4164 "POST /api/auth/login/ HTTP/1.1" 200 414
+WARNING 2025-10-23 17:01:15,436 log 14992 3288 Forbidden: /api/auth/users/me/
+WARNING 2025-10-23 17:01:15,437 basehttp 14992 3288 "GET /api/auth/users/me/ HTTP/1.1" 403 58
+INFO 2025-10-23 17:01:15,455 basehttp 14992 38228 "GET /api/forum/categories/ HTTP/1.1" 200 2642
+INFO 2025-10-23 17:01:15,477 basehttp 14992 25360 "GET /api/forum/posts/ HTTP/1.1" 200 4409
+INFO 2025-10-23 17:01:15,496 basehttp 14992 1964 "GET /api/forum/categories/ HTTP/1.1" 200 2642
+WARNING 2025-10-23 17:01:15,502 log 14992 34976 Forbidden: /api/forum/categories/b36d38d1-7240-477a-8f25-4eec5c85b26a/follow/
+WARNING 2025-10-23 17:01:15,502 basehttp 14992 34976 "POST /api/forum/categories/b36d38d1-7240-477a-8f25-4eec5c85b26a/follow/ HTTP/1.1" 403 58
+WARNING 2025-10-23 17:01:15,519 log 14992 42340 Forbidden: /api/auth/logout/
+WARNING 2025-10-23 17:01:15,520 basehttp 14992 42340 "POST /api/auth/logout/ HTTP/1.1" 403 58
+WARNING 2025-10-23 20:29:47,074 log 14992 43096 Forbidden: /api/auth/users/me/
+WARNING 2025-10-23 20:29:47,080 basehttp 14992 43096 "GET /api/auth/users/me/ HTTP/1.1" 403 58
+WARNING 2025-10-23 20:29:47,116 log 14992 46972 Forbidden: /api/auth/users/me/
+WARNING 2025-10-23 20:29:47,118 basehttp 14992 46972 "GET /api/auth/users/me/ HTTP/1.1" 403 58
+WARNING 2025-10-23 20:29:47,149 log 14992 38468 Forbidden: /api/auth/users/me/
+WARNING 2025-10-23 20:29:47,151 basehttp 14992 38468 "GET /api/auth/users/me/ HTTP/1.1" 403 58
+WARNING 2025-10-23 20:30:48,503 log 14992 46092 Forbidden: /api/auth/users/me/
+WARNING 2025-10-23 20:30:48,504 basehttp 14992 46092 "GET /api/auth/users/me/ HTTP/1.1" 403 58
+WARNING 2025-10-23 20:30:48,532 log 14992 36184 Forbidden: /api/auth/users/me/
+WARNING 2025-10-23 20:30:48,533 basehttp 14992 36184 "GET /api/auth/users/me/ HTTP/1.1" 403 58
+WARNING 2025-10-23 20:31:55,414 log 14992 48936 Forbidden: /api/auth/users/me/
+WARNING 2025-10-23 20:31:55,416 basehttp 14992 48936 "GET /api/auth/users/me/ HTTP/1.1" 403 58
+WARNING 2025-10-23 20:31:55,445 log 14992 46096 Forbidden: /api/auth/users/me/
+WARNING 2025-10-23 20:31:55,446 basehttp 14992 46096 "GET /api/auth/users/me/ HTTP/1.1" 403 58

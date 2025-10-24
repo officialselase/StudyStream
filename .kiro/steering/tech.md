@@ -13,17 +13,17 @@ Full-stack TypeScript application with separate client and server directories, s
 - **Authentication**: Firebase Auth (anonymous and registered users)
 
 ## Backend
-- **Runtime**: Node.js with Express.js
-- **Database**: PostgreSQL with Drizzle ORM
-- **Schema Validation**: Zod for runtime type checking
-- **Session Management**: Express sessions with connect-pg-simple
-- **WebSocket**: ws library for real-time features
+- **Framework**: Django with Django REST Framework
+- **Database**: SQLite (development) / PostgreSQL (production)
+- **ORM**: Django ORM with model-based schema
+- **Authentication**: Django's built-in authentication system
+- **Session Management**: Django sessions
 
 ## Database & ORM
-- **Database**: PostgreSQL (Neon serverless)
-- **ORM**: Drizzle ORM with Drizzle Kit for migrations
-- **Schema**: Shared TypeScript schema definitions in `/shared`
-- **Validation**: Drizzle-Zod integration for type-safe validation
+- **Database**: SQLite (development) / PostgreSQL (production)
+- **ORM**: Django ORM with model-based schema
+- **Migrations**: Django migrations system
+- **Validation**: Django model validation and DRF serializers
 
 ## Development Tools
 - **Package Manager**: npm
@@ -34,14 +34,16 @@ Full-stack TypeScript application with separate client and server directories, s
 ## Common Commands
 
 ```bash
-# Development
-npm run dev          # Start development server (client + API)
-npm run build        # Build for production
-npm run start        # Start production server
+# Frontend Development
+npm run dev          # Start Vite development server
+npm run build        # Build React app for production
+npm run preview      # Preview production build
 npm run check        # TypeScript type checking
 
-# Database
-npm run db:push      # Push schema changes to database
+# Backend Development
+python manage.py runserver    # Start Django development server
+python manage.py migrate      # Apply database migrations
+python manage.py makemigrations  # Create new migrations
 ```
 
 ## Path Aliases

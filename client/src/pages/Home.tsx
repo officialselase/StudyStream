@@ -2,28 +2,35 @@ import { useState, useEffect } from "react";
 import { Users, BookOpen, Bot, ArrowRight, AlertTriangle, MessageCircle, Heart, Eye } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { getCurrentUser } from "@/lib/firebase";
+import { useAuth } from "@/lib/auth";
 import AIChat from "@/components/AIChat";
 import type { ForumCategory, ForumPost, User } from "@shared/schema";
 
 const Home = () => {
-  const [currentUser, setCurrentUser] = useState<any>(null);
-
-  useEffect(() => {
-    const user = getCurrentUser();
-    setCurrentUser(user);
-  }, []);
+  const { user: currentUser, isAuthenticated } = useAuth();
 
   // Query for user's followed forum posts
-  const { data: followedPosts, isLoading: followedPostsLoading } = useQuery<(ForumPost & { author: User; categoryName: string })[]>({
-    queryKey: ["/api/forum-follows", currentUser?.uid, "posts"],
-    enabled: !!currentUser,
+  const { data: followedPosts, isLoading: followedPostsLoading } = useQuery<ForumPost[]>({
+    queryKey: ["/api/forum/posts/", "following", currentUser?.id],
+    queryFn: async () => {
+      const response = await fetch("/api/forum/posts/?following=true", {
+        credentials: "include",
+      });
+      if (!response.ok) throw new Error("Failed to fetch followed posts");
+      const data = await response.json();
+      return data.results || data;
+    },
+    enabled: isAuthenticated,
   });
 
   // Query for user's followed forums
   const { data: followedForums, isLoading: followedForumsLoading } = useQuery<ForumCategory[]>({
-    queryKey: ["/api/forum-follows", currentUser?.uid],
-    enabled: !!currentUser,
+    queryKey: ["/api/forum/follows/", currentUser?.id],
+    queryFn: async () => {
+      // For now return empty array since follows endpoint may not be implemented
+      return [];
+    },
+    enabled: isAuthenticated,
   });
 
   return (
@@ -133,7 +140,7 @@ const Home = () => {
       </section>
 
       {/* Personalized Forum Updates */}
-      {currentUser && followedForums && followedForums.length > 0 && (
+      {isAuthenticated && followedForums && followedForums.length > 0 && (
         <section className="py-16 lg:py-24 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between mb-12">
@@ -164,20 +171,20 @@ const Home = () => {
                         {post.title}
                       </h3>
                       <span className="text-xs text-slate-500 whitespace-nowrap ml-4 bg-white px-2 py-1 rounded-full">
-                        {post.categoryName}
+                        {post.category?.name}
                       </span>
                     </div>
                     <p className="text-slate-600 mb-4 line-clamp-2">{post.content}</p>
                     <div className="flex items-center justify-between text-sm text-slate-500">
-                      <span>by {post.author?.displayName || 'Anonymous'}</span>
+                      <span>by {post.author?.display_name || 'Anonymous'}</span>
                       <div className="flex items-center space-x-3">
                         <span className="flex items-center">
                           <MessageCircle className="w-4 h-4 mr-1" />
-                          {post.repliesCount}
+                          {post.replies_count}
                         </span>
                         <span className="flex items-center">
                           <Heart className="w-4 h-4 mr-1" />
-                          {post.likesCount}
+                          {post.likes_count}
                         </span>
                       </div>
                     </div>
