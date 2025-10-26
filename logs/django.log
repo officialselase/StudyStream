@@ -2851,3 +2851,19 @@ WARNING 2025-10-25 20:10:34,758 log 35284 17444 Forbidden: /api/auth/users/me/
 WARNING 2025-10-25 20:10:34,758 basehttp 35284 17444 "GET /api/auth/users/me/ HTTP/1.1" 403 58
 WARNING 2025-10-25 20:10:42,907 log 35284 29180 Forbidden: /api/auth/users/me/
 WARNING 2025-10-25 20:10:42,908 basehttp 35284 29180 "GET /api/auth/users/me/ HTTP/1.1" 403 58
+WARNING 2025-10-25 20:19:48,880 log 35284 21844 Forbidden: /api/auth/users/me/
+WARNING 2025-10-25 20:19:48,881 basehttp 35284 21844 "GET /api/auth/users/me/ HTTP/1.1" 403 58
+WARNING 2025-10-25 20:19:56,962 log 35284 37692 Forbidden: /api/auth/users/me/
+WARNING 2025-10-25 20:19:56,962 basehttp 35284 37692 "GET /api/auth/users/me/ HTTP/1.1" 403 58
+WARNING 2025-10-25 20:21:07,947 log 35284 42816 Forbidden: /api/auth/users/me/
+WARNING 2025-10-25 20:21:07,948 basehttp 35284 42816 "GET /api/auth/users/me/ HTTP/1.1" 403 58
+WARNING 2025-10-25 20:21:08,059 log 35284 21780 Forbidden: /api/auth/users/me/
+WARNING 2025-10-25 20:21:08,059 basehttp 35284 21780 "GET /api/auth/users/me/ HTTP/1.1" 403 58
+WARNING 2025-10-25 20:21:33,707 log 35284 35428 Forbidden: /api/auth/users/me/
+WARNING 2025-10-25 20:21:33,707 basehttp 35284 35428 "GET /api/auth/users/me/ HTTP/1.1" 403 58
+WARNING 2025-10-25 20:21:33,729 log 35284 12512 Forbidden: /api/auth/users/me/
+WARNING 2025-10-25 20:21:33,729 basehttp 35284 12512 "GET /api/auth/users/me/ HTTP/1.1" 403 58
+WARNING 2025-10-25 20:21:56,978 log 35284 25832 Forbidden: /api/auth/users/me/
+WARNING 2025-10-25 20:21:57,100 basehttp 35284 25832 "GET /api/auth/users/me/ HTTP/1.1" 403 58
+WARNING 2025-10-25 20:21:57,160 log 35284 15848 Forbidden: /api/auth/users/me/
+WARNING 2025-10-25 20:21:57,279 basehttp 35284 15848 "GET /api/auth/users/me/ HTTP/1.1" 403 58

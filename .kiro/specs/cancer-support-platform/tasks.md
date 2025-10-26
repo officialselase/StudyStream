@@ -344,8 +344,18 @@ This document tracks the implementation progress of the Ghana Cancer Lifeline pl
 
 
 
-- [ ] Alliances and Coalitions - Partner organization listings and relationships
-- [ ] Collaborate with Us - Collaboration opportunities and contact information
+- [x] Alliances and Coalitions - Partner organization listings and relationships
+
+
+
+
+
+- [x] Collaborate with Us - Collaboration opportunities and contact information
+
+
+
+
+
 
 ## Phase 8: Frontend-Backend Integration �
 

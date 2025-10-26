@@ -59,6 +59,8 @@ import OtherResources from "@/pages/OtherResources";
 import Grassroots from "@/pages/Grassroots";
 import OtherWaysToGive from "@/pages/OtherWaysToGive";
 import BecomePartner from "@/pages/BecomePartner";
+import Alliances from "@/pages/Alliances";
+import Collaborate from "@/pages/Collaborate";
 import NotFound from "@/pages/not-found";
 
 function App() {
@@ -138,8 +140,8 @@ function App() {
 
               {/* Partners Routes */}
               <Route path="/become-partner" element={<BecomePartner />} />
-              <Route path="/alliances" element={<div className="p-8 text-center"><h1 className="text-2xl font-bold">Alliances & Coalitions - Coming Soon</h1></div>} />
-              <Route path="/collaborate" element={<div className="p-8 text-center"><h1 className="text-2xl font-bold">Collaborate with Us - Coming Soon</h1></div>} />
+              <Route path="/alliances" element={<Alliances />} />
+              <Route path="/collaborate" element={<Collaborate />} />
 
               {/* Footer Routes */}
               <Route path="/sitemap" element={<div className="p-8 text-center"><h1 className="text-2xl font-bold">Sitemap - Coming Soon</h1></div>} />
