@@ -237,3 +237,4 @@
 2025-10-25 17:31:38,583 [SECURITY] WARNING Slow request: /api/virtual-programs/ took 3.78s
 2025-10-25 17:31:38,720 [SECURITY] WARNING Slow request: /api/program-series/ took 3.87s
 2025-10-25 17:31:38,897 [SECURITY] WARNING Slow request: /api/virtual-programs/stats/ took 4.17s
+2025-10-25 21:11:49,935 [SECURITY] WARNING Slow request: /admin/content/eventreminder/ took 2.15s
