@@ -26,4 +26,10 @@ urlpatterns = [
     path('api/health/', api_health, name='api_health'),
     path('api/auth/', include('authentication.urls')),
     path('api/forum/', include('forums.urls')),
+    path('api/providers/', include('providers.urls')),
+    path('api/volunteers/', include('volunteers.urls')),
+    path('api/donations/', include('donations.urls')),
+    path('api/research/', include('research.urls')),
+    path('', include('content.urls')),
+    path('', include('stories.urls')),
 ]

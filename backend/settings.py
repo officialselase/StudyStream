@@ -25,12 +25,18 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'corsheaders',
+    'django_filters',
     
     # Our apps
     'authentication',
     'forums',
     'security',
     'content',
+    'stories',
+    'providers',
+    'volunteers',
+    'donations',
+    'research',
 ]
 
 MIDDLEWARE = [
@@ -124,8 +130,14 @@ SESSION_COOKIE_AGE = 1800  # 30 minutes
 
 # CSRF Configuration
 CSRF_COOKIE_SECURE = not DEBUG
-CSRF_COOKIE_HTTPONLY = True
+CSRF_COOKIE_HTTPONLY = False  # Allow JavaScript access for SPA
 CSRF_COOKIE_SAMESITE = 'Lax'
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
 
 # Password validation (Enhanced)
 AUTH_PASSWORD_VALIDATORS = [

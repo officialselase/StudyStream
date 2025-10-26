@@ -228,3 +228,12 @@
 {"timestamp":"2025-10-23 16:45:21.366","level":"WARN","message":"Generated new master encryption key - store this securely!","service":"cancer-support-platform","environment":"development","key":"8fde375d0506c1a2e269ac51d412577ec739ef83062f4457c1ec3c54168914da"}
 {"timestamp":"2025-10-23 16:45:21.371","level":"WARN","message":"Generated new key derivation salt - store this securely!","service":"cancer-support-platform","environment":"development","salt":"56b7a1d7e10de4a9eab5e51e48b09b850760a88cd5cffe8c77f71966951dfef9"}
 2025-10-23 16:59:33,933 [SECURITY] WARNING Slow request: /api/auth/register/ took 2.04s
+2025-10-24 13:08:56,831 [SECURITY] WARNING Slow request: /admin/authentication/user/96d9efd6-864c-41f3-868a-2d94cd4250a2/password/ took 2.80s
+2025-10-24 16:24:51,419 [SECURITY] WARNING Slow request: /admin/login/ took 13.53s
+2025-10-24 16:33:04,431 [SECURITY] WARNING Slow request: /admin/ took 2.19s
+2025-10-24 16:45:51,668 [SECURITY] WARNING Slow request: /admin/ took 8.03s
+2025-10-24 16:49:29,406 [SECURITY] WARNING Slow request: /api/content/categories/ took 6.70s
+2025-10-25 16:18:32,970 [SECURITY] WARNING Slow request: /api/events/ took 3.20s
+2025-10-25 17:31:38,583 [SECURITY] WARNING Slow request: /api/virtual-programs/ took 3.78s
+2025-10-25 17:31:38,720 [SECURITY] WARNING Slow request: /api/program-series/ took 3.87s
+2025-10-25 17:31:38,897 [SECURITY] WARNING Slow request: /api/virtual-programs/stats/ took 4.17s

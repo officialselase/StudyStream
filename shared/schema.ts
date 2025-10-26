@@ -114,6 +114,63 @@ export const changePasswordSchema = z.object({
   path: ["confirm_password"],
 });
 
+// Story interfaces
+export interface Story {
+  id: string;
+  title: string;
+  content: string;
+  story_type: 'patient' | 'survivor' | 'caregiver' | 'family' | 'healthcare';
+  cancer_type?: string;
+  diagnosis_year?: number;
+  location?: string;
+  author_id: string;
+  author_name: string;
+  is_anonymous: boolean;
+  status: 'draft' | 'submitted' | 'under_review' | 'approved' | 'published' | 'rejected';
+  is_featured: boolean;
+  excerpt?: string;
+  tags: string[];
+  views_count: number;
+  likes_count: number;
+  shares_count: number;
+  content_warnings: string[];
+  created_at: string;
+  updated_at: string;
+  published_at?: string;
+  author?: User;
+}
+
+export interface StoryComment {
+  id: string;
+  content: string;
+  author_id: string;
+  story_id: string;
+  is_anonymous: boolean;
+  created_at: string;
+  updated_at: string;
+  author?: User;
+}
+
+// Story validation schemas
+export const createStorySchema = z.object({
+  title: z.string().min(5).max(255).trim(),
+  content: z.string().min(50).max(10000).trim(),
+  story_type: z.enum(['patient', 'survivor', 'caregiver', 'family', 'healthcare']),
+  cancer_type: z.string().max(100).optional(),
+  diagnosis_year: z.number().int().min(1900).max(new Date().getFullYear()).optional(),
+  location: z.string().max(100).optional(),
+  author_name: z.string().min(1).max(100).trim(),
+  is_anonymous: z.boolean().default(false),
+  excerpt: z.string().max(500).optional(),
+  tags: z.array(z.string().min(1).max(50)).max(10).default([]),
+  content_warnings: z.array(z.string().min(1).max(100)).max(5).default([]),
+});
+
+export const createStoryCommentSchema = z.object({
+  content: z.string().min(1).max(1000).trim(),
+  is_anonymous: z.boolean().default(false),
+});
+
 // Type exports for convenience
 export type RegisterUser = z.infer<typeof registerUserSchema>;
 export type LoginUser = z.infer<typeof loginUserSchema>;
@@ -121,6 +178,8 @@ export type CreateForumPost = z.infer<typeof createForumPostSchema>;
 export type CreateForumReply = z.infer<typeof createForumReplySchema>;
 export type UpdateProfile = z.infer<typeof updateProfileSchema>;
 export type ChangePassword = z.infer<typeof changePasswordSchema>;
+export type CreateStory = z.infer<typeof createStorySchema>;
+export type CreateStoryComment = z.infer<typeof createStoryCommentSchema>;
 
 // Public user type (without sensitive data)
 export type PublicUser = Omit<User, 'email' | 'is_email_verified'>;

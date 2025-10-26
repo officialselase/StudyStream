@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { createAuthHeaders, initializeCSRF } from './csrf';
 
 export interface User {
   id: string;
@@ -44,10 +45,10 @@ export const checkAuthStatus = async (): Promise<User | null> => {
           id: data.id,
           username: data.username,
           email: data.email,
-          display_name: data.displayName,
-          is_anonymous: data.isAnonymous,
-          profile_visibility: data.profileVisibility,
-          created_at: data.createdAt,
+          display_name: data.displayName || data.display_name,
+          is_anonymous: data.isAnonymous || data.is_anonymous_user,
+          profile_visibility: data.profileVisibility || data.profile_visibility,
+          created_at: data.createdAt || data.created_at,
         };
         authState = {
           user,
@@ -59,6 +60,17 @@ export const checkAuthStatus = async (): Promise<User | null> => {
       }
     }
     
+    // Handle 401/403 as not authenticated (expected for unauthenticated users)
+    if (response.status === 401 || response.status === 403) {
+      authState = {
+        user: null,
+        isLoading: false,
+        isAuthenticated: false,
+      };
+      notifyAuthListeners();
+      return null;
+    }
+    
     // Not authenticated
     authState = {
       user: null,
@@ -68,7 +80,10 @@ export const checkAuthStatus = async (): Promise<User | null> => {
     notifyAuthListeners();
     return null;
   } catch (error) {
-    console.error('Auth check failed:', error);
+    // Don't log 403/401 errors as they're expected for unauthenticated users
+    if (error instanceof TypeError && error.message.includes('fetch')) {
+      console.error('Network error during auth check:', error);
+    }
     authState = {
       user: null,
       isLoading: false,
@@ -123,9 +138,7 @@ export const login = async (email: string, password: string): Promise<{ success:
   try {
     const response = await fetch('/api/auth/login/', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: createAuthHeaders(),
       body: JSON.stringify({ email, password }),
       credentials: 'include',
     });
@@ -163,6 +176,7 @@ export const logout = async (): Promise<{ success: boolean; message?: string }> 
   try {
     const response = await fetch('/api/auth/logout/', {
       method: 'POST',
+      headers: createAuthHeaders(),
       credentials: 'include',
     });
 
@@ -192,5 +206,17 @@ export const logout = async (): Promise<{ success: boolean; message?: string }> 
 
 // Initialize auth state on app load
 export const initializeAuth = async () => {
-  await checkAuthStatus();
+  try {
+    await initializeCSRF();
+    await checkAuthStatus();
+  } catch (error) {
+    // Silently handle initialization errors
+    console.debug('Auth initialization failed, continuing without authentication');
+    authState = {
+      user: null,
+      isLoading: false,
+      isAuthenticated: false,
+    };
+    notifyAuthListeners();
+  }
 };

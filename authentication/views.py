@@ -6,8 +6,9 @@ from rest_framework.views import APIView
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth import get_user_model
 from django.utils import timezone
-from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.csrf import csrf_exempt, ensure_csrf_cookie
 from django.utils.decorators import method_decorator
+from django.middleware.csrf import get_token
 import json
 import logging
 
@@ -577,3 +578,14 @@ class AnonymousUserView(APIView):
                 'success': False,
                 'message': 'Failed to create anonymous user'
             }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+class CSRFTokenView(APIView):
+    """Get CSRF token for frontend"""
+    permission_classes = [AllowAny]
+    
+    @method_decorator(ensure_csrf_cookie)
+    def get(self, request):
+        return Response({
+            'csrfToken': get_token(request._request)
+        })

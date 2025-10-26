@@ -50,7 +50,7 @@ const Navigation = () => {
           heading: "Research",
           items: [
             { label: "Publications and Presentations", path: "/research/publications" },
-            { label: "Research Leadership Board", path: "/research/leadership" },
+            { label: "Research Leadership Board", path: "/research/leadership-board" },
           ]
         },
         {
